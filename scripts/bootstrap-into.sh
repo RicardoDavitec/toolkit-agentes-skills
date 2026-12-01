@@ -223,6 +223,11 @@ TARGET="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
 exec python3 "\$KIT/scripts/atualizar_kit.py" --kit="\$KIT" --target="\$TARGET" "\$@"
 WRAP
 chmod +x "$TARGET/scripts/atualizar-kit"
+mkdir -p "$TARGET/scripts/manutencao" "$TARGET/templates/MaintenanceTag"
+rsync -a --exclude '__pycache__/' --exclude '*.pyc' \
+  "$KIT_ROOT/scripts/manutencao/" "$TARGET/scripts/manutencao/"
+chmod +x "$TARGET/scripts/manutencao/manutencao.sh" 2>/dev/null || true
+rsync -a "$KIT_ROOT/templates/MaintenanceTag/" "$TARGET/templates/MaintenanceTag/"
 mkdir -p "$TARGET/.glpi"
 if [[ ! -f "$TARGET/.glpi/kit.yaml" ]]; then
   printf '# Caminho do repositorio fonte toolkit-agentes-skills\npath: %s\n' "$KIT_ROOT" \

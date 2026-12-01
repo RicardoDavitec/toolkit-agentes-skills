@@ -22,6 +22,7 @@ Os scripts de código passaram no Linux e no Windows. O chamado fictício `[ppai
 | Código duplicado é bloqueado | passou | TST-001-D, `codigo duplicado: ppain1` |
 | Caminho inexistente é bloqueado | passou | TST-001-C, `caminho inexistente: ausente.html` |
 | Linux, 16 testes unitários | passou | 27/11/2026, 0,006 s, segunda rodada |
+| Linux, 27 testes unitários | passou | 01/12/2026, 0,093 s (`inventar` + `comCodigo`) |
 | Windows, 16 testes unitários | passou | PowerShell, Python 3.14.4, 0,026 s, segunda rodada |
 | Preservação de registro, escala e histórico | passou | `scripts/manutencao/testes/test_preservar.sh` |
 | Localização do arquivo em menos de 1 minuto | passou no ensaio | 0,000097 s numa pasta com um arquivo, `painel.html` |

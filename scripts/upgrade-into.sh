@@ -91,6 +91,8 @@ readonly -a KIT_OWNED=(
   "scripts/atualizar-kit"
   "scripts/atualizar_kit.py"
   "scripts/lib/"
+  "scripts/manutencao/"
+  "templates/MaintenanceTag/"
   ".glpi/agenda.yaml.example"
   ".glpi/templates/quadro-semanal.xlsx"
   # (tools/glpi/ cobre o script; skills/agentes entram via sync granular)

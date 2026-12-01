@@ -10,9 +10,11 @@ description: >-
 
 ## Missão
 
-Percorrer a árvore com `scripts/manutencao/manutencao.sh varrer .` e sugerir linhas para o registro: código, caminho e descrição.
+1. `scripts/manutencao/manutencao.sh inventar .` — candidatos ainda **sem** `data-maint-id` (pages, forms, ConfigWindow, dialogos).
+2. `scripts/manutencao/manutencao.sh varrer .` — o que já está marcado (inclui `comCodigo`).
+3. Sugerir linhas para o registro: código, caminho e descrição.
 
-Não cria código novo se a varredura já trouxe um. Não reutiliza código aposentado. A gravação do registro só ocorre depois da confirmação.
+Não inventa código se a varredura já trouxe o mesmo elemento. Não reutiliza código aposentado. A gravação do registro só ocorre depois da confirmação. Em SPA no estilo Bot_Pan/SAMU, cada rota autenticada deve ter um painel `p` via `comCodigo`.
 
 ## Escrita
 

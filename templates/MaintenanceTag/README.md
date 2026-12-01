@@ -10,3 +10,5 @@ Modelo para o projeto que consome o kit. Nenhuma tela deste repositório inclui 
 4. O código fica no canto inferior esquerdo. Ele só aparece, na tela e na impressão, quando o checkbox está marcado.
 
 O registro continua em `.glpi/manutencao/registro-codigos.json`. Este modelo não grava o registro.
+
+Para cobrir um projeto inteiro, rode `scripts/manutencao/manutencao.sh inventar .` antes de marcar tela a tela. `varrer` só lista o que já tem `data-maint-id` ou `comCodigo`.

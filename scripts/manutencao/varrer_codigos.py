@@ -8,7 +8,14 @@ import re
 import sys
 from pathlib import Path
 
-ATTR = re.compile(r"""data-maint-id\s*=\s*(['"])(.*?)\1""", re.IGNORECASE)
+ATTR = re.compile(
+    r"""data-maint-id\s*=\s*(?:(['"])(.*?)\1|\{(['"])(.*?)\3\})""",
+    re.IGNORECASE,
+)
+COM_CODIGO = re.compile(
+    r"""comCodigo\(\s*(['"])([pqjmec][a-z]{2,4}[0-9]{1,2})\1""",
+    re.IGNORECASE,
+)
 IGNORAR_DIR = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 
@@ -26,12 +33,18 @@ def varrer(raiz: Path) -> list[tuple[str, Path, int]]:
             caminho = base / nome
             if caminho.is_symlink():
                 continue
+            if "testes" in caminho.parts or caminho.name.startswith("test_"):
+                continue
             try:
                 texto = caminho.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
             for numero, linha in enumerate(texto.splitlines(), 1):
                 for encontrado in ATTR.finditer(linha):
+                    codigo = encontrado.group(2) or encontrado.group(4)
+                    if codigo:
+                        achados.append((codigo, caminho, numero))
+                for encontrado in COM_CODIGO.finditer(linha):
                     achados.append((encontrado.group(2), caminho, numero))
     return achados
 

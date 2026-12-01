@@ -13,6 +13,7 @@ description: >-
 1. Rode `scripts/manutencao/manutencao.sh varrer .`.
 2. Rode `scripts/manutencao/manutencao.sh validar <registro> --raiz .`.
 3. Relacione código na interface sem registro, código no registro sem `data-maint-id` e erros do validador.
+   `varrer` só lista o que já tem tag. Tela sem código é cobertura do mapeador (`inventar`), não desta auditoria.
 4. Entregue o relatório. Não altere arquivo, registro, Git nem GLPI.
 
 ## Proibições

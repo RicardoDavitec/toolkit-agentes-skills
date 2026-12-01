@@ -23,9 +23,11 @@ O registro é um JSON do projeto, fora do template. Caminho sugerido: `.glpi/man
 
 ```bash
 python3 scripts/manutencao/varrer_codigos.py .
+python3 scripts/manutencao/inventar_candidatos.py .
 python3 scripts/manutencao/validar_registro.py registro-codigos.json --raiz .
 python3 scripts/manutencao/gerar_tabela.py registro-codigos.json --saida tabela-mapeamento.md
 scripts/manutencao/manutencao.sh varrer .
+scripts/manutencao/manutencao.sh inventar .
 python3 -m unittest discover -s scripts/manutencao/testes -v
 ```
 
@@ -37,7 +39,9 @@ powershell -ExecutionPolicy Bypass -File scripts/manutencao/manutencao.ps1 varre
 
 `-ExecutionPolicy Bypass` vale só para esse processo, quando a política local recusa o arquivo. O script procura `python3` e, se faltar, `python`. Sem os dois, a mensagem é: `Python 3 nao encontrado. Instale Python 3 e tente de novo.`
 
-`varrer_codigos.py` lista `data-maint-id` em arquivos de texto. Não entra em `.git` nem segue link.
+`varrer_codigos.py` lista `data-maint-id` (aspas ou JSX) e `comCodigo('…')` em arquivos de texto. Não entra em `.git` nem segue link.
+
+`inventar_candidatos.py` percorre o projeto **sem** exigir tag prévia: `*-page`/`*-layout`, `<form`, `ConfigWindow` e dialogos. Sugere códigos que ainda não estão no registro. Não grava o JSON do produto (o mapeador confirma). Serve ao layout `apps/web` do SAMU e do Bot_Pan.
 
 ## Migração de legado
 

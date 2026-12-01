@@ -22,8 +22,11 @@ case "$cmd" in
   tabela)
     python3 "$DIR/gerar_tabela.py" "$@"
     ;;
+  inventar)
+    python3 "$DIR/inventar_candidatos.py" "$@"
+    ;;
   *)
-    echo "Uso: manutencao.sh varrer|validar|tabela [argumentos]" >&2
+    echo "Uso: manutencao.sh varrer|validar|tabela|inventar [argumentos]" >&2
     exit 2
     ;;
 esac

@@ -15,4 +15,4 @@ description: >-
 
 ## Fronteira
 
-Esta skill não abre chamado e não escreve no GLPI.
+Esta skill não abre chamado, não escreve no GLPI e não muda a colocação do `span.maint-tag`.

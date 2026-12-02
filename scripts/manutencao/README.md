@@ -26,8 +26,10 @@ python3 scripts/manutencao/varrer_codigos.py .
 python3 scripts/manutencao/inventar_candidatos.py .
 python3 scripts/manutencao/validar_registro.py registro-codigos.json --raiz .
 python3 scripts/manutencao/gerar_tabela.py registro-codigos.json --saida tabela-mapeamento.md
+python3 scripts/manutencao/conferir_colocacao.py .
 scripts/manutencao/manutencao.sh varrer .
 scripts/manutencao/manutencao.sh inventar .
+scripts/manutencao/manutencao.sh colocar .
 python3 -m unittest discover -s scripts/manutencao/testes -v
 ```
 
@@ -42,6 +44,8 @@ powershell -ExecutionPolicy Bypass -File scripts/manutencao/manutencao.ps1 varre
 `varrer_codigos.py` lista `data-maint-id` (aspas ou JSX) e `comCodigo('…')` em arquivos de texto. Não entra em `.git` nem segue link.
 
 `inventar_candidatos.py` percorre o projeto **sem** exigir tag prévia: `*-page`/`*-layout`, `<form`, `ConfigWindow` e dialogos. Sugere códigos que ainda não estão no registro. Não grava o JSON do produto (o mapeador confirma). Serve ao layout `apps/web` do SAMU e do Bot_Pan.
+
+`conferir_colocacao.py` lê HTML, TSX, JSX e Vue. Exige a classe `elemento` e um `span.maint-tag` com o mesmo código. No bloco comum, o span é o primeiro filho (logo depois de `legend`, no fieldset). Em `elemento-painel` e `elemento-casca`, o span fica na casca. Espaço dentro do span é erro: o espaço antes do código vem do CSS. Termina com código 1 quando há erro.
 
 ## Migração de legado
 

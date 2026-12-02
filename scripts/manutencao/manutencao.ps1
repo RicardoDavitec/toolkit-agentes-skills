@@ -24,8 +24,9 @@ switch ($Comando) {
     "validar" { & $Python (Join-Path $Dir "validar_registro.py") @Resto; exit $LASTEXITCODE }
     "tabela" { & $Python (Join-Path $Dir "gerar_tabela.py") @Resto; exit $LASTEXITCODE }
     "inventar" { & $Python (Join-Path $Dir "inventar_candidatos.py") @Resto; exit $LASTEXITCODE }
+    "colocar" { & $Python (Join-Path $Dir "conferir_colocacao.py") @Resto; exit $LASTEXITCODE }
     default {
-        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar [argumentos]"
+        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar|colocar [argumentos]"
         exit 2
     }
 }

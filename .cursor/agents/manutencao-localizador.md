@@ -15,7 +15,7 @@ Receber um código ou uma descrição e devolver o arquivo.
 2. Se não estiver no registro, rode `scripts/manutencao/manutencao.sh varrer .`.
 3. Responda com caminho e linha.
 
-Não altera arquivo, registro, Git nem GLPI.
+Não altera arquivo, registro, Git nem GLPI. Não move o `span.maint-tag`.
 
 ## Escrita
 

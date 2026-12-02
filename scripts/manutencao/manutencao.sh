@@ -25,8 +25,11 @@ case "$cmd" in
   inventar)
     python3 "$DIR/inventar_candidatos.py" "$@"
     ;;
+  colocar)
+    python3 "$DIR/conferir_colocacao.py" "$@"
+    ;;
   *)
-    echo "Uso: manutencao.sh varrer|validar|tabela|inventar [argumentos]" >&2
+    echo "Uso: manutencao.sh varrer|validar|tabela|inventar|colocar [argumentos]" >&2
     exit 2
     ;;
 esac

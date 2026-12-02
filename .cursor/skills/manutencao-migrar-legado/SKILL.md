@@ -18,3 +18,5 @@ description: >-
 ## Fronteira
 
 No Windows, `upgrade-into.sh` roda no Git Bash ou no WSL. `bootstrap-into.sh` e `upgrade-into.sh` não sobrescrevem `.glpi/manutencao/`.
+
+Esta skill não reposiciona `span.maint-tag`. A colocação nova fica com `manutencao-identificar-elemento` e com `manutencao.sh colocar`.

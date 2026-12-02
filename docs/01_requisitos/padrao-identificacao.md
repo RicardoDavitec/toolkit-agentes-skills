@@ -4,8 +4,8 @@ tipo: guia
 titulo: Padrão de identificação de elemento
 codigo: F1.S2.P1
 status: aprovado
-versao: 1.0.0
-data: 2026-11-27
+versao: 1.1.0
+data: 2026-12-02
 autor: Ricardo
 classificacao: publico
 ---
@@ -42,7 +42,11 @@ O código casa com `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
 Não casam com a forma: `pain1` (sem letra de tipo), `eformul1` (cinco letras no meio), `PPain1` (maiúsculas).
 
 ## Exibição
-O código fica no canto inferior esquerdo do elemento. O checkbox "Exibir código de identificação para manutenção nos elementos do sistema." controla a exibição.
+O checkbox "Exibir código de identificação para manutenção nos elementos do sistema." controla a exibição. A classe `exibir-codigos-manutencao` no `body` tem o mesmo efeito. O CSS põe um espaço antes do código. Esse espaço não entra no HTML.
+
+No bloco comum, o `span.maint-tag` é o primeiro filho e o código ocupa a primeira linha, acima do texto. Em `fieldset`, o span vem logo depois do `legend`. Em `bool-check`, a linha do código fica acima do checkbox. Em `ajuda-icone`, o código fica ao lado do botão.
+
+Painel (`elemento-painel`) e casca (`elemento-casca`: menu, mapa, coluna, barra de abas) mantêm o código no canto inferior esquerdo da área visível. O span é o último filho e a faixa de baixo fica reservada para ele não cobrir a última linha.
 
 ## Aposentadoria
 O código de um elemento aposentado permanece associado a esse elemento. Ele não é atribuído a outro. As mesmas letras e os mesmos dígitos não formam um código novo.

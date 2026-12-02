@@ -16,6 +16,8 @@ description: >-
 
 Não inventa código se a varredura já trouxe o mesmo elemento. Não reutiliza código aposentado. A gravação do registro só ocorre depois da confirmação. Em SPA no estilo Bot_Pan/SAMU, cada rota autenticada deve ter um painel `p` via `comCodigo`.
 
+Quando sugerir marcação nova, use o modelo `templates/MaintenanceTag`: `span.maint-tag` na primeira linha do bloco, ou como último filho em `elemento-painel` e `elemento-casca`. Não sugira código absoluto por cima do texto nem espaço dentro do span.
+
 ## Escrita
 
 O prefixo deste agente é `manutencao-`. Ele sugere o registro e só grava depois da confirmação. Não escreve no GLPI e não usa o prefixo `glpi-`.

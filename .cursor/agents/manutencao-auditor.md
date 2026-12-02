@@ -14,7 +14,8 @@ Responder se o registro reflete os `data-maint-id` da árvore, sem alterar nada.
 
 1. `scripts/manutencao/manutencao.sh varrer .`
 2. `scripts/manutencao/manutencao.sh validar <registro> --raiz .`
-3. Relatar código sem registro, registro sem ocorrência e erros do validador.
+3. `scripts/manutencao/manutencao.sh colocar .`
+4. Relatar código sem registro, registro sem ocorrência, erros do validador e erros de colocação.
    `varrer` só lista o que já tem tag. Tela sem código é cobertura do mapeador (`inventar`).
 
 ## Escrita

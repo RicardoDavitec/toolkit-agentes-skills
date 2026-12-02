@@ -61,4 +61,4 @@ Padrao de identificacao em rascunho: [padrao-identificacao.md](padrao-identifica
 
 Politica de publicacao em rascunho: [politica_publicacao.md](politica_publicacao.md).
 
-Regras de negocio aceitas em 27/11/2026: RN-001 a RN-007, nos arquivos `rn_001` a `rn_007` desta pasta.
+Regras de negocio aceitas em 27/11/2026: RN-001 a RN-007, nos arquivos `rn_001` a `rn_007` desta pasta. RN-002 foi revista em 02/12/2026: o bloco comum mostra o codigo na primeira linha; o canto inferior fica so no painel e na casca.

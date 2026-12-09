@@ -119,6 +119,8 @@ readonly -a PRODUCT_OWNED=(
   "docs/06_glpi/retro-scans/"
   "docs/07_homologacao/"
   "docs/08_aceite/"
+  # Manuais de usuario (produto): o kit nao pode sobrescrever
+  "docs/07_doc_academica/manuais/"
   # Instrucoes de agente especificas do produto
   "AGENTS.md"
   ".cursor/rules/"

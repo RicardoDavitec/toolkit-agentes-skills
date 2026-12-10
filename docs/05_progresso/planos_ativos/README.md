@@ -10,10 +10,9 @@ F4 Homologacao · F5 Aprovacao.
 
 ## Vigente
 
-Nenhum. Em 27/10/2026 o plano de espelhamento foi para `legados/`: o trabalho
-seguiu a partir do Bot_Pan e do samu-operacional.
+- [kit_manutencao_replicavel-10_12_26-09_06.md](./kit_manutencao_replicavel-10_12_26-09_06.md) — núcleo genérico copiado para qualquer projeto em `vendor/maintenance-kit`. A proposta de 09/12 foi para `legados/` sem ter sido executada.
 
-**Nesta sessao (01/12/2026):** `inventar` + `varrer` com `comCodigo`/JSX; `scripts/manutencao/` e `templates/MaintenanceTag/` passam a ser kit-owned no upgrade/bootstrap. Sem plano vigente.
+**Nesta sessao (01/12/2026):** `inventar` + `varrer` com `comCodigo`/JSX; `scripts/manutencao/` e `templates/MaintenanceTag/` passam a ser kit-owned no upgrade/bootstrap.
 
 **Chamado ITIL deste template (producao):** 16531 —
 Template de integracao de projetos com o GLPI.

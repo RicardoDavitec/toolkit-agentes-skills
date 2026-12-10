@@ -1,0 +1,316 @@
+/**
+ * Previsao de capacidade de armazenamento (K-F4.S2.P2 - proposta).
+ * Funcoes puras: sem banco, sem disco, sem dependencia de produto.
+ * NAO TESTADO em ambiente real. Revisar antes de usar.
+ */
+
+/** Uma medicao de uso. */
+export interface UsageSample {
+  /** Instante da medicao. */
+  at: Date;
+  /** Espaco usado, em GB. */
+  usedGb: number;
+}
+
+export type ForecastModel = 'LINEAR' | 'EXPONENTIAL';
+
+export type ForecastStatus =
+  | 'OK' // dentro do esperado
+  | 'WARNING' // aviso
+  | 'CRITICAL' // critico
+  | 'ALREADY_CRITICAL' // ja passou do limite
+  | 'NO_GROWTH' // uso estavel ou diminuindo
+  | 'INSUFFICIENT_DATA'; // poucos dados
+
+export interface ForecastOptions {
+  /** Capacidade total do volume, em GB. */
+  capacityGb: number;
+  /** Percentual critico (ex.: 90). */
+  criticalPercent: number;
+  /** Modelo de crescimento. Padrao: LINEAR. */
+  model?: ForecastModel;
+  /** Minimo de amostras exigido. Padrao: 5. */
+  minSamples?: number;
+  /** Fator de cautela k (ex.: 1). Padrao: 0 (sem margem). */
+  safetyK?: number;
+  /** Descartar amostras mais antigas que N dias. Opcional. */
+  windowDays?: number;
+  /** Aviso quando faltar menos que N dias. Padrao: 30. */
+  warningDays?: number;
+  /** Critico quando faltar menos que N dias. Padrao: 7. */
+  criticalDays?: number;
+  /** Referencia de "agora" (facilita testes). */
+  now?: Date;
+}
+
+export interface ForecastResult {
+  status: ForecastStatus;
+  model: ForecastModel;
+  samplesUsed: number;
+  /** Taxa de crescimento em GB/dia (linear) ou 1/dia (exponencial). */
+  rate: number | null;
+  /** Coeficiente de determinacao R2 (0 a 1). */
+  r2: number | null;
+  /** Uso atual em GB. */
+  currentUsedGb: number | null;
+  /** Uso atual em percentual. */
+  currentPercent: number | null;
+  /** Dias ate o limite critico. */
+  daysToCritical: number | null;
+  /** Dias ate 100%. */
+  daysToFull: number | null;
+  /** Data estimada do limite critico. */
+  criticalDate: Date | null;
+  /** Mensagem curta, sem dados pessoais. */
+  message: string;
+}
+
+const MS_PER_DAY = 86_400_000;
+
+interface Fit {
+  slope: number;
+  intercept: number;
+  r2: number;
+}
+
+/** Regressao linear por minimos quadrados. x em dias, y qualquer. */
+export function linearFit(xs: number[], ys: number[]): Fit | null {
+  const n = xs.length;
+  if (n < 2 || ys.length !== n) return null;
+
+  let sx = 0;
+  let sy = 0;
+  let sxy = 0;
+  let sxx = 0;
+  for (let i = 0; i < n; i++) {
+    sx += xs[i];
+    sy += ys[i];
+    sxy += xs[i] * ys[i];
+    sxx += xs[i] * xs[i];
+  }
+
+  const den = n * sxx - sx * sx;
+  if (den === 0) return null; // todas as amostras no mesmo instante
+
+  const slope = (n * sxy - sx * sy) / den;
+  const intercept = (sy - slope * sx) / n;
+
+  const meanY = sy / n;
+  let ssTot = 0;
+  let ssRes = 0;
+  for (let i = 0; i < n; i++) {
+    const pred = slope * xs[i] + intercept;
+    ssTot += (ys[i] - meanY) ** 2;
+    ssRes += (ys[i] - pred) ** 2;
+  }
+  const r2 = ssTot === 0 ? 1 : 1 - ssRes / ssTot;
+
+  return { slope, intercept, r2 };
+}
+
+/** Desvio-padrao amostral (n-1). */
+export function stdDev(values: number[]): number {
+  const n = values.length;
+  if (n < 2) return 0;
+  const mean = values.reduce((a, b) => a + b, 0) / n;
+  const variance = values.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
+  return Math.sqrt(variance);
+}
+
+/** Taxas diarias (GB/dia) entre amostras consecutivas. */
+export function dailyRates(samples: UsageSample[]): number[] {
+  const rates: number[] = [];
+  for (let i = 1; i < samples.length; i++) {
+    const dtDays =
+      (samples[i].at.getTime() - samples[i - 1].at.getTime()) / MS_PER_DAY;
+    if (dtDays > 0) {
+      rates.push((samples[i].usedGb - samples[i - 1].usedGb) / dtDays);
+    }
+  }
+  return rates;
+}
+
+/** Escore z de um valor frente a uma serie historica. */
+export function zScore(value: number, history: number[]): number | null {
+  const sigma = stdDev(history);
+  if (history.length < 2 || sigma === 0) return null;
+  const mean = history.reduce((a, b) => a + b, 0) / history.length;
+  return (value - mean) / sigma;
+}
+
+function empty(
+  status: ForecastStatus,
+  model: ForecastModel,
+  samplesUsed: number,
+  message: string,
+): ForecastResult {
+  return {
+    status,
+    model,
+    samplesUsed,
+    rate: null,
+    r2: null,
+    currentUsedGb: null,
+    currentPercent: null,
+    daysToCritical: null,
+    daysToFull: null,
+    criticalDate: null,
+    message,
+  };
+}
+
+/** Classifica pelo tempo restante. */
+function classify(
+  daysToCritical: number,
+  warningDays: number,
+  criticalDays: number,
+): ForecastStatus {
+  if (daysToCritical <= criticalDays) return 'CRITICAL';
+  if (daysToCritical <= warningDays) return 'WARNING';
+  return 'OK';
+}
+
+/** Previsao principal. */
+export function forecastCapacity(
+  input: UsageSample[],
+  options: ForecastOptions,
+): ForecastResult {
+  const model: ForecastModel = options.model ?? 'LINEAR';
+  const minSamples = options.minSamples ?? 5;
+  const k = options.safetyK ?? 0;
+  const warningDays = options.warningDays ?? 30;
+  const criticalDays = options.criticalDays ?? 7;
+  const now = options.now ?? new Date();
+
+  // Validacao dos parametros
+  if (!(options.capacityGb > 0)) {
+    return empty('INSUFFICIENT_DATA', model, 0, 'Capacidade invalida.');
+  }
+  if (!(options.criticalPercent > 0 && options.criticalPercent <= 100)) {
+    return empty('INSUFFICIENT_DATA', model, 0, 'Percentual critico invalido.');
+  }
+
+  // Filtra amostras validas, ordena e aplica a janela
+  let samples = input
+    .filter((s) => Number.isFinite(s.usedGb) && s.usedGb >= 0)
+    .sort((a, b) => a.at.getTime() - b.at.getTime());
+
+  if (options.windowDays && options.windowDays > 0) {
+    const limit = now.getTime() - options.windowDays * MS_PER_DAY;
+    samples = samples.filter((s) => s.at.getTime() >= limit);
+  }
+
+  if (samples.length < minSamples) {
+    return empty(
+      'INSUFFICIENT_DATA',
+      model,
+      samples.length,
+      `Poucas amostras (${samples.length} de ${minSamples}).`,
+    );
+  }
+
+  const t0 = samples[0].at.getTime();
+  const xs = samples.map((s) => (s.at.getTime() - t0) / MS_PER_DAY);
+  const last = samples[samples.length - 1];
+  const xLast = xs[xs.length - 1];
+
+  const limitGb = options.capacityGb * (options.criticalPercent / 100);
+  const currentPercent = (last.usedGb / options.capacityGb) * 100;
+
+  const base = {
+    model,
+    samplesUsed: samples.length,
+    currentUsedGb: last.usedGb,
+    currentPercent,
+  };
+
+  // Ja ultrapassou o limite
+  if (last.usedGb >= limitGb) {
+    return {
+      ...base,
+      status: 'ALREADY_CRITICAL',
+      rate: null,
+      r2: null,
+      daysToCritical: 0,
+      daysToFull: null,
+      criticalDate: now,
+      message: `Uso atual (${currentPercent.toFixed(1)}%) ja atingiu o limite de ${options.criticalPercent}%.`,
+    };
+  }
+
+  let rate: number;
+  let r2: number;
+  let daysToCritical: number;
+  let daysToFull: number;
+
+  if (model === 'LINEAR') {
+    const fit = linearFit(xs, samples.map((s) => s.usedGb));
+    if (!fit) {
+      return empty('INSUFFICIENT_DATA', model, samples.length, 'Nao foi possivel ajustar a reta.');
+    }
+    // Margem de seguranca: v + k*sigma_v
+    const sigmaV = stdDev(dailyRates(samples));
+    const vEff = fit.slope + k * sigmaV;
+
+    if (fit.slope <= 0 || vEff <= 0) {
+      return {
+        ...base,
+        status: 'NO_GROWTH',
+        rate: fit.slope,
+        r2: fit.r2,
+        daysToCritical: null,
+        daysToFull: null,
+        criticalDate: null,
+        message: 'Uso estavel ou em queda; sem previsao de limite.',
+      };
+    }
+    rate = fit.slope;
+    r2 = fit.r2;
+    // Parte do uso atual medido (last.usedGb), como na formula do texto
+    daysToCritical = (limitGb - last.usedGb) / vEff;
+    daysToFull = (options.capacityGb - last.usedGb) / vEff;
+  } else {
+    // Exponencial: ajusta ln(U) contra t
+    if (samples.some((s) => s.usedGb <= 0)) {
+      return empty('INSUFFICIENT_DATA', model, samples.length, 'Modelo exponencial exige uso maior que zero.');
+    }
+    const fit = linearFit(xs, samples.map((s) => Math.log(s.usedGb)));
+    if (!fit) {
+      return empty('INSUFFICIENT_DATA', model, samples.length, 'Nao foi possivel ajustar a curva.');
+    }
+    if (fit.slope <= 0) {
+      return {
+        ...base,
+        status: 'NO_GROWTH',
+        rate: fit.slope,
+        r2: fit.r2,
+        daysToCritical: null,
+        daysToFull: null,
+        criticalDate: null,
+        message: 'Uso estavel ou em queda; sem previsao de limite.',
+      };
+    }
+    rate = fit.slope;
+    r2 = fit.r2;
+    // T = (1/r) * ln(alvo / U_atual)
+    daysToCritical = Math.log(limitGb / last.usedGb) / rate;
+    daysToFull = Math.log(options.capacityGb / last.usedGb) / rate;
+  }
+
+  const status = classify(daysToCritical, warningDays, criticalDays);
+  const criticalDate = new Date(now.getTime() + daysToCritical * MS_PER_DAY);
+
+  // xLast so e usado para clareza de leitura em revisoes futuras
+  void xLast;
+
+  return {
+    ...base,
+    status,
+    rate,
+    r2,
+    daysToCritical,
+    daysToFull,
+    criticalDate,
+    message: `Estimativa: ${daysToCritical.toFixed(1)} dias ate ${options.criticalPercent}% (modelo ${model}, R2=${r2.toFixed(2)}).`,
+  };
+}

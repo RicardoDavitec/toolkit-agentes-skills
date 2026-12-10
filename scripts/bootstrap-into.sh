@@ -228,6 +228,15 @@ rsync -a --exclude '__pycache__/' --exclude '*.pyc' \
   "$KIT_ROOT/scripts/manutencao/" "$TARGET/scripts/manutencao/"
 chmod +x "$TARGET/scripts/manutencao/manutencao.sh" 2>/dev/null || true
 rsync -a "$KIT_ROOT/templates/MaintenanceTag/" "$TARGET/templates/MaintenanceTag/"
+mkdir -p "$TARGET/vendor"
+rsync -a --delete --exclude 'node_modules/' \
+  "$KIT_ROOT/packages/maintenance-kit/" "$TARGET/vendor/maintenance-kit/"
+if [[ ! -f "$TARGET/.glpi/manutencao/capacidade.example.json" ]]; then
+  mkdir -p "$TARGET/.glpi/manutencao"
+  cp "$KIT_ROOT/packages/maintenance-kit/capacidade.example.json" \
+    "$TARGET/.glpi/manutencao/capacidade.example.json"
+  echo "Criado .glpi/manutencao/capacidade.example.json"
+fi
 mkdir -p "$TARGET/.glpi"
 if [[ ! -f "$TARGET/.glpi/kit.yaml" ]]; then
   printf '# Caminho do repositorio fonte toolkit-agentes-skills\npath: %s\n' "$KIT_ROOT" \

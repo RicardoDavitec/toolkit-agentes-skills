@@ -98,6 +98,12 @@ readonly -a KIT_OWNED=(
   # (tools/glpi/ cobre o script; skills/agentes entram via sync granular)
 )
 
+# --- K vendorizado: origem no kit -> destino no produto (sempre sobrescreve)
+# Formato: "origem|destino". O produto nao edita o destino.
+readonly -a KIT_VENDOR_MAP=(
+  "packages/maintenance-kit|vendor/maintenance-kit"
+)
+
 # --- P : PRODUCT-OWNED --- nunca sobrescrito --------------------------------
 readonly -a PRODUCT_OWNED=(
   # Config do produto (camada 3)
@@ -143,6 +149,7 @@ readonly -a SEED_MAP=(
   "docs/05_progresso/planos_ativos/anexos/.gitkeep|__TOUCH__"
   "docs/05_progresso/legados/.gitkeep|__TOUCH__"
   "docs/05_progresso/pendencias/.gitkeep|__TOUCH__"
+  ".glpi/manutencao/capacidade.example.json|packages/maintenance-kit/capacidade.example.json"
 )
 
 # --- Diretorios com sync GRANULAR (item a item; preserva extras do produto)
@@ -284,7 +291,13 @@ esac
 assert_disjoint() {
   step "Verificando invariante de propriedade  K ∩ P = ∅"
   local k p conflicts=0
-  for k in "${KIT_OWNED[@]}"; do
+  local -a owned=("${KIT_OWNED[@]}")
+  local pair dst_rel
+  for pair in "${KIT_VENDOR_MAP[@]}"; do
+    dst_rel="${pair##*|}"
+    owned+=("${dst_rel%/}/")
+  done
+  for k in "${owned[@]}"; do
     for p in "${PRODUCT_OWNED[@]}"; do
       if [[ "$k" == "$p" ]]; then
         err "Conflito exato: '${k}' esta em K e em P."
@@ -450,6 +463,36 @@ copy_item() {
   N_OVERWRITE=$((N_OVERWRITE+1))
 }
 
+# Copia origem do kit para outro caminho no produto. Mesma regra de K.
+copy_mapped() {
+  local src_rel="$1" dst_rel="$2"
+  local src="${SOURCE_DIR}/${src_rel%/}"
+  local dst="${TARGET_DIR}/${dst_rel%/}"
+  if [[ ! -e "$src" ]]; then
+    vrb "ausente no kit (ignorado): ${src_rel}"
+    N_MISSING=$((N_MISSING+1)); return 0
+  fi
+  if (( APPLY == 0 )); then
+    printf '  %soverwrite%s  %s -> %s\n' "$C_YEL" "$C_RST" "$src_rel" "$dst_rel"
+    N_OVERWRITE=$((N_OVERWRITE+1)); return 0
+  fi
+  mkdir -p "$(dirname -- "$dst")"
+  if [[ -d "$src" ]]; then
+    if command -v rsync >/dev/null 2>&1; then
+      rsync -a --delete \
+        --exclude='.backups/' --exclude='__pycache__/' --exclude='*.pyc' \
+        --exclude='node_modules/' \
+        -- "${src}/" "${dst}/" || die "Falha ao sincronizar ${src_rel} -> ${dst_rel}" 8
+    else
+      rm -rf -- "$dst"; cp -a -- "$src" "$dst" || die "Falha ao copiar ${src_rel}" 8
+    fi
+  else
+    cp -a -- "$src" "$dst" || die "Falha ao copiar ${src_rel}" 8
+  fi
+  vrb "overwrite: ${src_rel} -> ${dst_rel}"
+  N_OVERWRITE=$((N_OVERWRITE+1))
+}
+
 # O entrypoint scripts/atualizar-kit do kit aponta para o proprio repositorio.
 # No produto ele precisa delegar ao kit fonte (SOURCE_DIR).
 install_product_wrapper() {
@@ -481,6 +524,12 @@ sync_kit_owned() {
     # auto-atualizacao do proprio script e diferida (secao 12)
     [[ "$rel" == "scripts/upgrade-into.sh" ]] && continue
     copy_item "$rel"
+  done
+  local pair src_rel dst_rel
+  for pair in "${KIT_VENDOR_MAP[@]}"; do
+    src_rel="${pair%%|*}"
+    dst_rel="${pair##*|}"
+    copy_mapped "$src_rel" "$dst_rel"
   done
   ok "K processado: ${N_OVERWRITE} item(ns); ${N_MISSING} ausente(s) no kit."
 }

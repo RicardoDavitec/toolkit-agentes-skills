@@ -1,0 +1,17 @@
+{
+  "name": "@toolkit/maintenance-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Funcoes puras de manutencao. Sem Nest, Prisma ou nome de produto.",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/codes.test.mjs test/fingerprint.test.mjs test/capacity-forecast.test.mjs test/disk.test.mjs"
+  }
+}

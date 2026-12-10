@@ -30,7 +30,7 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
 | Code | Título | Status |
 |------|--------|--------|
 | F1.S1 | Plano replicável | [x] |
-| F2.S1 | Núcleo genérico e distribuição | [ ] |
+| F2.S1 | Núcleo genérico e distribuição | [~] |
 | F4.S1 | Adoção nos produtos | [ ] |
 
 ## Fases e tarefas
@@ -60,33 +60,33 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
 
 ### F2 — Implementação
 
-- [ ] **F2** Núcleo genérico no template
+- [~] **F2** Núcleo genérico no template
   - inicio: 2026-12-10 11:00
   - fim: 2026-12-10 19:00
-  - inicio_real:
+  - inicio_real: 2026-12-10 09:08
   - fim_real:
-  - percent: 0
+  - percent: 50
 
-  - [ ] **F2.S1** Código puro, sonda e cópia para qualquer projeto
+  - [~] **F2.S1** Código puro, sonda e cópia para qualquer projeto
     - inicio: 2026-12-10 11:00
     - fim: 2026-12-10 19:00
-    - inicio_real:
+    - inicio_real: 2026-12-10 09:08
     - fim_real:
-    - percent: 0
+    - percent: 50
 
-    - [ ] **F2.S1.P1** Núcleo puro: código do elemento, impressão digital e previsão
+    - [x] **F2.S1.P1** Núcleo puro: código do elemento, impressão digital e previsão
       - inicio: 2026-12-10 11:00
       - fim: 2026-12-10 13:00
-      - inicio_real:
-      - fim_real:
-      - percent: 0
+      - inicio_real: 2026-12-10 09:08
+      - fim_real: 2026-12-10 09:14
+      - percent: 100
 
-    - [ ] **F2.S1.P2** Sonda de volumes do hospedeiro, com histórico diário
+    - [x] **F2.S1.P2** Sonda de volumes do hospedeiro, com histórico diário
       - inicio: 2026-12-10 13:00
       - fim: 2026-12-10 15:00
-      - inicio_real:
-      - fim_real:
-      - percent: 0
+      - inicio_real: 2026-12-10 09:08
+      - fim_real: 2026-12-10 09:14
+      - percent: 100
 
     - [ ] **F2.S1.P3** Letra `s` no validador que o kit já replica
       - inicio: 2026-12-10 15:00

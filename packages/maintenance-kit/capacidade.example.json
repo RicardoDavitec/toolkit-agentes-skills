@@ -1,0 +1,12 @@
+{
+  "mounts": ["/"],
+  "excludeTypes": ["tmpfs", "devtmpfs", "overlay", "squashfs"],
+  "criticalPercent": 90,
+  "warningDays": 30,
+  "criticalDays": 7,
+  "minSamples": 5,
+  "minR2": 0.5,
+  "safetyK": 1,
+  "model": "LINEAR",
+  "historyFile": ".glpi/manutencao/capacidade-amostras.json"
+}

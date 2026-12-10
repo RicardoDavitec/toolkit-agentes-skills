@@ -53,8 +53,30 @@ case "$cmd" in
     fi
     node "$probe" "$@"
     ;;
+  radar)
+    root="$(cd "$DIR/../.." && pwd)"
+    radar=""
+    for candidato in \
+      "$root/vendor/maintenance-kit/src/radar-dependencias.mjs" \
+      "$root/packages/maintenance-kit/src/radar-dependencias.mjs"
+    do
+      if [[ -f "$candidato" ]]; then
+        radar="$candidato"
+        break
+      fi
+    done
+    if [[ -z "$radar" ]]; then
+      echo "Radar adaptativo nao encontrado." >&2
+      exit 1
+    fi
+    if ! command -v node >/dev/null 2>&1; then
+      echo "Node nao encontrado. Instale Node 22 e tente de novo." >&2
+      exit 127
+    fi
+    node "$radar" "$@"
+    ;;
   *)
-    echo "Uso: manutencao.sh varrer|validar|tabela|inventar|colocar|migrar|prever [argumentos]" >&2
+    echo "Uso: manutencao.sh varrer|validar|tabela|inventar|colocar|migrar|prever|radar [argumentos]" >&2
     exit 2
     ;;
 esac

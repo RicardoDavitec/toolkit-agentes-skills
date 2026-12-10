@@ -150,6 +150,7 @@ readonly -a SEED_MAP=(
   "docs/05_progresso/legados/.gitkeep|__TOUCH__"
   "docs/05_progresso/pendencias/.gitkeep|__TOUCH__"
   ".glpi/manutencao/capacidade.example.json|packages/maintenance-kit/capacidade.example.json"
+  ".glpi/manutencao/dependencias.example.yaml|packages/maintenance-kit/dependencias.example.yaml"
 )
 
 # --- Diretorios com sync GRANULAR (item a item; preserva extras do produto)

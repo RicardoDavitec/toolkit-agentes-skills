@@ -47,8 +47,29 @@ switch ($Comando) {
         & $Node.Source $Probe @Resto
         exit $LASTEXITCODE
     }
+    "radar" {
+        $Root = Split-Path -Parent (Split-Path -Parent $Dir)
+        $Radar = $null
+        foreach ($candidato in @(
+            (Join-Path $Root "vendor/maintenance-kit/src/radar-dependencias.mjs"),
+            (Join-Path $Root "packages/maintenance-kit/src/radar-dependencias.mjs")
+        )) {
+            if (Test-Path -LiteralPath $candidato) { $Radar = $candidato; break }
+        }
+        if (-not $Radar) {
+            Write-Error "Radar adaptativo nao encontrado."
+            exit 1
+        }
+        $Node = Get-Command node -ErrorAction SilentlyContinue
+        if (-not $Node) {
+            Write-Error "Node nao encontrado. Instale Node 22 e tente de novo."
+            exit 127
+        }
+        & $Node.Source $Radar @Resto
+        exit $LASTEXITCODE
+    }
     default {
-        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar|colocar|migrar|prever [argumentos]"
+        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar|colocar|migrar|prever|radar [argumentos]"
         exit 2
     }
 }

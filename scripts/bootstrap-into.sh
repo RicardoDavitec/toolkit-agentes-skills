@@ -237,6 +237,12 @@ if [[ ! -f "$TARGET/.glpi/manutencao/capacidade.example.json" ]]; then
     "$TARGET/.glpi/manutencao/capacidade.example.json"
   echo "Criado .glpi/manutencao/capacidade.example.json"
 fi
+if [[ ! -f "$TARGET/.glpi/manutencao/dependencias.example.yaml" ]]; then
+  mkdir -p "$TARGET/.glpi/manutencao"
+  cp "$KIT_ROOT/packages/maintenance-kit/dependencias.example.yaml" \
+    "$TARGET/.glpi/manutencao/dependencias.example.yaml"
+  echo "Criado .glpi/manutencao/dependencias.example.yaml"
+fi
 mkdir -p "$TARGET/.glpi"
 if [[ ! -f "$TARGET/.glpi/kit.yaml" ]]; then
   printf '# Caminho do repositorio fonte toolkit-agentes-skills\npath: %s\n' "$KIT_ROOT" \

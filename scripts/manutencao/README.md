@@ -44,6 +44,7 @@ scripts/manutencao/manutencao.sh inventar .
 scripts/manutencao/manutencao.sh colocar .
 scripts/manutencao/manutencao.sh migrar --help
 scripts/manutencao/manutencao.sh prever --config .glpi/manutencao/capacidade.json
+scripts/manutencao/manutencao.sh radar --arquivo .glpi/manutencao/dependencias.yaml
 python3 -m unittest discover -s scripts/manutencao/testes -v
 ```
 

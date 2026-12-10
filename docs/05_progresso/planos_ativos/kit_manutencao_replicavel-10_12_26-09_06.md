@@ -65,7 +65,7 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
   - inicio: 2026-12-10 11:00
   - fim: 2026-12-10 19:00
   - inicio_real: 2026-12-10 09:08
-  - fim_real: 2026-12-10 11:49
+  - fim_real: 2026-12-10 12:18
   - percent: 100
 
   - [x] **F2.S1** Código puro, sonda e cópia para qualquer projeto
@@ -107,7 +107,7 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
     - inicio: 2026-12-10 11:28
     - fim: 2026-12-10 13:28
     - inicio_real: 2026-12-10 11:28
-    - fim_real: 2026-12-10 11:49
+    - fim_real: 2026-12-10 12:18
     - percent: 100
 
     - [x] **F2.S2.P1** Corretiva, preventiva, preditiva, comando `migrar`/`prever` e F6 com peso 0
@@ -115,6 +115,20 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
       - fim: 2026-12-10 13:28
       - inicio_real: 2026-12-10 11:28
       - fim_real: 2026-12-10 11:49
+      - percent: 100
+
+    - [x] **F2.S2.P2** Catálogo de recursos do template
+      - inicio: 2026-12-10 11:53
+      - fim: 2026-12-10 13:53
+      - inicio_real: 2026-12-10 11:53
+      - fim_real: 2026-12-10 12:09
+      - percent: 100
+
+    - [x] **F2.S2.P3** Adaptativa, perfectiva e radar de prazo externo
+      - inicio: 2026-12-10 12:09
+      - fim: 2026-12-10 14:09
+      - inicio_real: 2026-12-10 12:09
+      - fim_real: 2026-12-10 12:18
       - percent: 100
 
 ### F4 — Homologação

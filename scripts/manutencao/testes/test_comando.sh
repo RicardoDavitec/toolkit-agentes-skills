@@ -8,6 +8,7 @@ cmd="$raiz/scripts/manutencao/manutencao.sh"
 uso="$(bash "$cmd" 2>&1 || true)"
 printf '%s\n' "$uso" | grep -q 'migrar'
 printf '%s\n' "$uso" | grep -q 'prever'
+printf '%s\n' "$uso" | grep -q 'radar'
 
 set +e
 bash "$cmd" prever >/tmp/manutencao-prever.out 2>/tmp/manutencao-prever.err

@@ -106,7 +106,8 @@ export function applyReadings(
   options?: ProbeOptions,
 ): { history: StoredSample[]; reports: MountReport[] };
 
-export type Natureza = 'corretiva' | 'preventiva' | 'preditiva';
+export type Natureza = 'corretiva' | 'preventiva' | 'preditiva' | 'adaptativa' | 'perfectiva';
+export type EstadoAdaptativo = 'OK' | 'AVISAR' | 'VENCIDO';
 
 export interface RegistroCorretiva {
   ok: true;
@@ -156,3 +157,73 @@ export function avaliarPreditiva(
   opcoes: ForecastOptions,
   codigo?: string | null,
 ): AvaliacaoPreditiva | RecusaNatureza;
+export function registrarPerfectiva(input: {
+  codigo?: string;
+  mensagem?: string;
+}): { ok: true; natureza: 'perfectiva'; codigo: string; mensagem: string } | RecusaNatureza;
+export function classificarNatureza(input: {
+  codigo?: string;
+  imposicaoExterna?: boolean;
+  houveFalha?: boolean;
+  ocorridoEm?: string | Date;
+  mensagem?: string;
+  prazo?: string | Date;
+  limiar?: number;
+  valor?: number;
+  now?: Date;
+  amostras?: UsageSample[];
+  opcoes?: ForecastOptions;
+}): RegistroCorretiva | AvaliacaoPreventiva | AvaliacaoPreditiva | RecusaNatureza | {
+  ok: true;
+  natureza: 'adaptativa' | 'perfectiva';
+  codigo: string | null;
+  mensagem?: string;
+};
+export function distribuir(itens: Array<{ natureza?: string }>): {
+  ok: boolean;
+  motivo?: string;
+  total?: number;
+  contagem?: Record<Natureza, number>;
+  percentual?: Record<Natureza, number>;
+};
+export interface ItemAdaptativo {
+  id: string;
+  natureza: 'adaptativa';
+  diasRestantes: number;
+  estado: EstadoAdaptativo;
+}
+export function avaliarAdaptativa(
+  itens: Array<{
+    id?: string;
+    tipo?: string;
+    prazo?: string;
+    impacto?: string;
+    avisarComDias?: number;
+  }>,
+  now?: Date,
+): ItemAdaptativo[];
+export function selecionarAlertas(
+  avaliados: ItemAdaptativo[],
+  jaEmitidos?: Array<{ id: string; estado: string }>,
+): ItemAdaptativo[];
+export function lerDependencias(texto: string): {
+  itens: Array<{
+    id: string;
+    tipo: string;
+    descricao: string;
+    prazo: string;
+    impacto: string;
+    avisarComDias: number;
+  }>;
+  ignorados: Array<{ id: string | null; motivo: string }>;
+};
+export function avaliarArquivo(
+  texto: string,
+  now?: Date,
+  jaEmitidos?: Array<{ id: string; estado: string }>,
+): {
+  ok: true;
+  avaliados: ItemAdaptativo[];
+  ignorados: Array<{ id: string | null; motivo: string }>;
+  alertas: ItemAdaptativo[];
+};

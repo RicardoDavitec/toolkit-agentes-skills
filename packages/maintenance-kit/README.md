@@ -3,7 +3,8 @@
 Este pacote e a parte preditiva e de codigo do **mesmo** recurso que
 `scripts/manutencao/` (rastreio) e `templates/MaintenanceTag/` (codigo visivel).
 Nao e um kit a parte. O recurso cobre rastreio por codigo, corretiva,
-preventiva e preditiva.
+preventiva, preditiva, adaptativa e perfectiva. O radar de prazo externo
+so avisa. Nao ha Prisma nem atualizacao automatica de dependencia.
 
 No ciclo do produto: a F1 planeja elementos, volumes e limiares; a F2
 implementa este nucleo; a F6 Manutencao continuada usa a previsao de forma

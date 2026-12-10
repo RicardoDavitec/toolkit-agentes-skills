@@ -1,0 +1,15 @@
+# Exemplo. As datas nao sao reais. Confirme antes de copiar para dependencias.yaml.
+# O upgrade nao sobrescreve dependencias.yaml do produto.
+itens:
+  - id: prisma
+    tipo: DEPENDENCIA
+    descricao: "Remocao de package.json#prisma no Prisma 7"
+    prazo: "2027-06-30" # exemplo; confirmar a data real
+    impacto: ALTO
+    avisarComDias: 60
+  - id: certificado
+    tipo: CERTIFICADO
+    descricao: "Validade do certificado do produto"
+    prazo: "2027-01-15" # exemplo; confirmar a data real
+    impacto: ALTO
+    avisarComDias: 30

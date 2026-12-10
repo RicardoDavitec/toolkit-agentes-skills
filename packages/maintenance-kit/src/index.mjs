@@ -15,8 +15,16 @@ export {
   upsertDailySample,
 } from './disk.mjs';
 export {
+  IMPACTOS,
   NATUREZAS,
+  TIPOS_EXTERNOS,
+  avaliarAdaptativa,
   avaliarPreditiva,
   avaliarPreventiva,
+  classificarNatureza,
+  distribuir,
   registrarCorretiva,
+  registrarPerfectiva,
+  selecionarAlertas,
 } from './natureza.mjs';
+export { avaliarArquivo, lerDependencias } from './radar-dependencias.mjs';

@@ -2,7 +2,8 @@
 """Árvore C/R/F/S/P e nome do projeto raiz.
 
 C (chamado) e R (projeto) ficam só no cabeçalho, por id.
-F1–F5 são fases. Sessão é F#.S#. Tarefa é F#.S#.P#.
+F1–F6 são fases. Sessão é F#.S#. Tarefa é F#.S#.P#.
+F6 é manutenção continuada e não substitui F5.
 O R de um título markdown antigo (R1) não vira projeto.
 """
 from __future__ import annotations
@@ -26,6 +27,7 @@ PHASES = (
     ("F3", "F3. Testes Internos"),
     ("F4", "F4. Homologação"),
     ("F5", "F5. Aprovação"),
+    ("F6", "F6. Manutenção continuada"),
 )
 PHASE_CODES = {code for code, _title in PHASES}
 PHASE_TITLES = dict(PHASES)
@@ -255,7 +257,7 @@ def _rollup_windows(cands: list[dict]) -> None:
 
 
 def ensure_fsp(cands: list[dict], repo_root: Path) -> tuple[list[dict], list[dict]]:
-    """Garante F1–F5, tira o R legado da lista de apply e preenche datas."""
+    """Garante F1–F6, tira o R legado da lista de apply e preenche datas."""
     kept: list[dict] = []
     legacy: list[dict] = []
     for cand in cands:
@@ -284,7 +286,7 @@ def ensure_fsp(cands: list[dict], repo_root: Path) -> tuple[list[dict], list[dic
         cand["action"] = "SKIP"
         cand["action_hint"] = "SKIP"
         cand["confidence"] = 0
-        cand["rationale"] = "Fora de F1-F5, F#.S# e F#.S#.P#. Nao entra na arvore."
+        cand["rationale"] = "Fora de F1-F6, F#.S# e F#.S#.P#. Nao entra na arvore."
         legacy.append(cand)
 
     have = {str(c.get("code") or "").upper() for c in kept}

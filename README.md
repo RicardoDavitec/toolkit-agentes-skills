@@ -7,18 +7,24 @@ Repositorio mestre: https://github.com/RicardoDavitec/toolkit-agentes-skills (`o
 Espelho municipal: https://gitness.franca.sp.gov.br/PMF-Integracao_GLPI/toolkit-agentes-skills (`gitness`). Branch: `main`.
 
 Kit reutilizavel de **agentes e skills para Cursor**, com integracao **GLPI**
-via API REST (qualquer instancia) e fluxo de documentacao **F/S/P**
-(Fase / Sessao-Sprint / Tarefa ancorada em commit). Unifica o antigo
-`pmf-dev-kit` (API-VScode-GLPI) e o template hexagonal.
+via API REST (qualquer instancia) e fluxo de documentacao **C/R/F/S/P**
+(Chamado ITIL / Projeto / Fase / Sessao / Tarefa ancorada em commit).
+Inclui um unico recurso de manutencao: rastreio por codigo, corretiva,
+preventiva e preditiva. Unifica o antigo `pmf-dev-kit` (API-VScode-GLPI)
+e o template hexagonal.
 
 ## Conteudo
 
 - `.cursor/skills/`: **catalogo canonico** de skills — operacao git,
   sessao, backup, GLPI e fluxo hexagonal. Convenção de códigos:
   `convencao-codigos-glpi` (C e R só no cabeçalho; itens em `F#.S#.P#`).
-- `.cursor/agents/`: **catalogo canonico** de agentes (8) — 4 GLPI
-  (`glpi-orquestrador`, `glpi-auditor`, `glpi-migrador`, `glpi-escriba`) +
-  4 hexagonais.
+- `.cursor/agents/`: **catalogo canonico** de agentes (14) — 4 GLPI
+  (`glpi-orquestrador`, `glpi-auditor`, `glpi-migrador`, `glpi-escriba`),
+  3 de documentacao, 4 hexagonais e 3 de manutencao
+  (`manutencao-mapeador`, `manutencao-localizador`, `manutencao-auditor`).
+- Recurso unico de manutencao (planejado na F1, codificado na F2, usado na F6):
+  `scripts/manutencao/`, `templates/MaintenanceTag/` e
+  `packages/maintenance-kit/` (copiado para `vendor/maintenance-kit/`).
 - `.github/skills`: **symlink** para `../.cursor/skills` (compatibilidade;
   nunca editar por aqui).
 - `tools/glpi/`: CLI GLPI (`bin/glpi-*`) vendorizado nos consumidores.
@@ -63,14 +69,68 @@ Os scripts copiam `.cursor/skills` e `.cursor/agents`, criam o symlink
   `full-skeleton` e/ou `scripts/docs/instalar_docs.sh` (tambem no fim do
   bootstrap/upgrade; `cp -n`)
 
-## Modelo F/S/P
+## Hierarquia C / R / F / S / P
+
+C e R aparecem uma vez, no cabecalho. Itens, titulos e comentarios `glpi: code=`
+usam so o codigo relativo `F#`, `F#.S#` ou `F#.S#.P#`. Um chamado (C) pode ter
+varios projetos (R). Cada R e um Project raiz no GLPI, ligado ao Ticket por
+`Itil_Project`.
 
 ```text
-Projeto -> F (fase) -> S (sessao/sprint/semana) -> P (tarefa ~2h, ancorada em commit)
-F1 Planejamento · F2 Implementacao · F3 Testes Internos · F4 Homologacao · F5 Aprovacao
+C  Chamado ITIL (Ticket)           so no cabecalho
+R  Projeto / Requisicao (Project)  so no cabecalho
+F  Fase
+S  Sessao (sprint / semana)
+P  Tarefa (~2h, ancorada em commit)
+
+F1 Planejamento
+F2 Implementacao
+F3 Testes Internos
+F4 Homologacao
+F5 Aprovacao
+F6 Manutencao continuada    nao substitui F5
+
 Estados (papeis, nao IDs): todo -> doing -> testing -> done -> closed
 Marcadores: [ ] [~] [t] [x] [A]
 ```
+
+A F6 ja esta aplicada nos produtos (Bot_Pan, samu-operacional e outros).
+Sessoes fixas da fase:
+
+| Codigo | Sessao |
+|--------|--------|
+| F6.S1 | Triagem |
+| F6.S2 | Corretiva |
+| F6.S3 | Adaptativa |
+| F6.S4 | Perfectiva |
+| F6.S5 | Preventiva |
+| F6.S6 | Codificacao |
+| F6.S7 | Fechamento |
+
+F6.S1 le o codigo no titulo do chamado e define a natureza. Executa-se so a
+sessao correspondente (F6.S2 a F6.S6). As demais ficam dispensadas, com a
+justificativa registrada. F6.S7 grava o historico citando o chamado.
+
+## Recurso unico de manutencao
+
+Rastreio, corretiva, preventiva e preditiva sao o mesmo recurso. Nao ha kit
+separado para cada natureza.
+
+| Parte | Onde mora | Papel |
+|-------|-----------|--------|
+| Rastreio (codificacao) | `scripts/manutencao/`, `templates/MaintenanceTag/` | Codigo estavel no elemento (`data-maint-id`), registro em `.glpi/manutencao/` e titulo de chamado `[codigo] descricao` |
+| Corretiva | mesmo recurso + chamado GLPI | Falha que ja ocorreu; o codigo do elemento entra no titulo |
+| Preventiva | mesmo recurso | Acao por calendario ou limiar, antes da falha |
+| Preditiva | `packages/maintenance-kit/` | Tendencia: amostra diaria de disco e previsao de capacidade |
+
+No ciclo do produto:
+
+- **F1** planeja o recurso: quais elementos recebem codigo, quais volumes entram na sonda, limiares e naturezas.
+- **F2** cria, implementa e codifica: tag na tela, registro, scripts e nucleo em `vendor/maintenance-kit/`.
+- **F6** usa o recurso de forma continua: triagem pelo codigo, corretiva, preventiva, preditiva e historico.
+
+Configuracao e historico do produto ficam em `.glpi/manutencao/`. Bootstrap e
+upgrade copiam o recurso e nao apagam essa pasta.
 
 ## Segredos
 

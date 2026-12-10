@@ -1,6 +1,18 @@
-# Kit de manutencao (nucleo puro)
+# Nucleo do recurso unico de manutencao
 
-Funcoes sem Nest, Prisma, GLPI ou nome de produto. Qualquer projeto Node importa o codigo. O kit copia esta pasta para `vendor/maintenance-kit/` e sobrescreve essa copia. Configuracao e historico ficam em `.glpi/manutencao/`, que o upgrade nao apaga.
+Este pacote e a parte preditiva e de codigo do **mesmo** recurso que
+`scripts/manutencao/` (rastreio) e `templates/MaintenanceTag/` (codigo visivel).
+Nao e um kit a parte. O recurso cobre rastreio por codigo, corretiva,
+preventiva e preditiva.
+
+No ciclo do produto: a F1 planeja elementos, volumes e limiares; a F2
+implementa este nucleo; a F6 Manutencao continuada usa a previsao de forma
+continua. A F6 nao substitui a F5.
+
+Funcoes sem Nest, Prisma, GLPI ou nome de produto. Qualquer projeto Node
+importa o codigo. O kit copia esta pasta para `vendor/maintenance-kit/` e
+sobrescreve essa copia. Configuracao e historico ficam em `.glpi/manutencao/`,
+que o upgrade nao apaga.
 
 ## Uso no projeto
 

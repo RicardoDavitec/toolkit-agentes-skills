@@ -25,8 +25,30 @@ switch ($Comando) {
     "tabela" { & $Python (Join-Path $Dir "gerar_tabela.py") @Resto; exit $LASTEXITCODE }
     "inventar" { & $Python (Join-Path $Dir "inventar_candidatos.py") @Resto; exit $LASTEXITCODE }
     "colocar" { & $Python (Join-Path $Dir "conferir_colocacao.py") @Resto; exit $LASTEXITCODE }
+    "migrar" { & $Python (Join-Path $Dir "migrar_legado.py") @Resto; exit $LASTEXITCODE }
+    "prever" {
+        $Root = Split-Path -Parent (Split-Path -Parent $Dir)
+        $Probe = $null
+        foreach ($candidato in @(
+            (Join-Path $Root "vendor/maintenance-kit/src/probe-disk.mjs"),
+            (Join-Path $Root "packages/maintenance-kit/src/probe-disk.mjs")
+        )) {
+            if (Test-Path -LiteralPath $candidato) { $Probe = $candidato; break }
+        }
+        if (-not $Probe) {
+            Write-Error "Sonda preditiva nao encontrada."
+            exit 1
+        }
+        $Node = Get-Command node -ErrorAction SilentlyContinue
+        if (-not $Node) {
+            Write-Error "Node nao encontrado. Instale Node 22 e tente de novo."
+            exit 127
+        }
+        & $Node.Source $Probe @Resto
+        exit $LASTEXITCODE
+    }
     default {
-        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar|colocar [argumentos]"
+        Write-Error "Uso: manutencao.ps1 varrer|validar|tabela|inventar|colocar|migrar|prever [argumentos]"
         exit 2
     }
 }

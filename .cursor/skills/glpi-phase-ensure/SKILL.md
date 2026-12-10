@@ -1,8 +1,9 @@
 ---
 name: glpi-phase-ensure
 description: >-
-  Garante as 5 fases do ciclo de vida no GLPI (F1 Planejamento, F2 Implementacao,
-  F3 Testes Internos, F4 Homologacao, F5 Aprovacao) como subprojeto ou
+  Garante as fases do ciclo de vida no GLPI (F1 Planejamento, F2 Implementacao,
+  F3 Testes Internos, F4 Homologacao, F5 Aprovacao, F6 Manutencao continuada)
+  como subprojeto ou
   ProjectTask conforme topology.phase_as. Idempotente. Pode adotar fases legadas.
   Use em criar fases, semear fases, garantir fases, glpi-seed-phases.
 ---
@@ -27,6 +28,7 @@ O operador **nao precisa saber** se a fase sera `Project` filho ou
 | F3 | TINT | Testes Internos | 0.20 |
 | F4 | HOMO | Homologacao | 0.20 |
 | F5 | APRO | Aprovacao | 0.10 |
+| F6 | MAN | Manutencao continuada | 0 |
 
 Nomes e estados podem ser sobrescritos pelo preset (ex.: acentuacao, estados GEP).
 
@@ -53,7 +55,7 @@ Nomes e estados podem ser sobrescritos pelo preset (ex.: acentuacao, estados GEP
 
 | Flag | Default | Descricao |
 |------|---------|-----------|
-| `--all` | — | Garante F1..F5 |
+| `--all` | — | Garante F1..F6. F6 pesa 0 e nao substitui F5 |
 | `--only=F2,F3` | — | Subconjunto |
 | `--template=<id>` | resolvido | Override do template |
 | `--adopt-legacy` | off | Reaproveita objeto legado em vez de criar novo |

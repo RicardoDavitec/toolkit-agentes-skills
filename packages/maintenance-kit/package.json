@@ -12,6 +12,6 @@
     }
   },
   "scripts": {
-    "test": "node --test test/codes.test.mjs test/fingerprint.test.mjs test/capacity-forecast.test.mjs test/disk.test.mjs"
+    "test": "node --test test/codes.test.mjs test/fingerprint.test.mjs test/capacity-forecast.test.mjs test/disk.test.mjs test/natureza.test.mjs"
   }
 }

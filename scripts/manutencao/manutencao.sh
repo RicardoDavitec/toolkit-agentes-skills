@@ -28,8 +28,33 @@ case "$cmd" in
   colocar)
     python3 "$DIR/conferir_colocacao.py" "$@"
     ;;
+  migrar)
+    python3 "$DIR/migrar_legado.py" "$@"
+    ;;
+  prever)
+    root="$(cd "$DIR/../.." && pwd)"
+    probe=""
+    for candidato in \
+      "$root/vendor/maintenance-kit/src/probe-disk.mjs" \
+      "$root/packages/maintenance-kit/src/probe-disk.mjs"
+    do
+      if [[ -f "$candidato" ]]; then
+        probe="$candidato"
+        break
+      fi
+    done
+    if [[ -z "$probe" ]]; then
+      echo "Sonda preditiva nao encontrada." >&2
+      exit 1
+    fi
+    if ! command -v node >/dev/null 2>&1; then
+      echo "Node nao encontrado. Instale Node 22 e tente de novo." >&2
+      exit 127
+    fi
+    node "$probe" "$@"
+    ;;
   *)
-    echo "Uso: manutencao.sh varrer|validar|tabela|inventar|colocar [argumentos]" >&2
+    echo "Uso: manutencao.sh varrer|validar|tabela|inventar|colocar|migrar|prever [argumentos]" >&2
     exit 2
     ;;
 esac

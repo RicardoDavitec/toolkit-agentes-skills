@@ -5,8 +5,13 @@ rascunhos vao para `docs/05_progresso/legados/`.
 
 Padrao: C = chamado ITIL · R = projeto/requisicao · F = fase ·
 S = sessao/sprint/semana · P = tarefa (~2h, ancorada em commit).
+C e R so no cabecalho. Itens usam `F#.S#.P#`.
 Fases fixas: F1 Planejamento · F2 Implementacao · F3 Testes Internos ·
-F4 Homologacao · F5 Aprovacao.
+F4 Homologacao · F5 Aprovacao · F6 Manutencao continuada.
+F6 nao substitui F5. Sessoes da F6: S1 Triagem, S2 Corretiva, S3 Adaptativa,
+S4 Perfectiva, S5 Preventiva, S6 Codificacao, S7 Fechamento.
+O recurso unico de manutencao (rastreio, corretiva, preventiva, preditiva)
+e planejado na F1, codificado na F2 e usado de forma continua na F6.
 
 ## Vigente
 

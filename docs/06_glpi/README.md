@@ -1,7 +1,18 @@
 # 06_glpi — Integração GLPI
 
-Gestão de Ticket / Project / ProjectTask (hierarquia **S**=pai, **P**=filho).  
-Compatível com **qualquer instância GLPI**; preset default **`api-vscode-glpi`** (exemplos PMF Franca).
+Gestão no GLPI pela hierarquia completa. Compatível com **qualquer instância GLPI**; preset default **`api-vscode-glpi`** (exemplos PMF Franca).
+
+| Nível | Significado | Onde aparece |
+|-------|-------------|--------------|
+| **C** | Chamado ITIL (Ticket) | Só no cabeçalho; no GLPI, `tickets_id` |
+| **R** | Projeto / requisição (Project raiz) | Só no cabeçalho; vínculo `Itil_Project`. Um R é um projeto |
+| **F** | Fase `F1` a `F6` | Árvore do plano e ProjectTask (ou subprojeto) |
+| **S** | Sessão `F#.S#` | ProjectTask |
+| **P** | Tarefa `F#.S#.P#` (~2 h) | ProjectTask filha |
+
+F1 Planejamento · F2 Implementação · F3 Testes internos · F4 Homologação · F5 Aprovação · **F6 Manutenção continuada**. A F6 não substitui a F5. Sessões já usadas nos produtos: F6.S1 Triagem, F6.S2 Corretiva, F6.S3 Adaptativa, F6.S4 Perfectiva, F6.S5 Preventiva, F6.S6 Codificação, F6.S7 Fechamento.
+
+O recurso único de manutenção (rastreio por código, corretiva, preventiva e preditiva) é planejado na F1, implementado na F2 e usado de forma contínua na F6. O título do chamado de manutenção é `[código] descrição curta`.
 
 ## Documentos
 

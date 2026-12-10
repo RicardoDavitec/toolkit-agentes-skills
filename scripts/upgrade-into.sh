@@ -726,8 +726,8 @@ Se esta skill for acionada pelo nome legado, carregar e seguir **integralmente**
 [\`.cursor/skills/${new}/SKILL.md\`](../${new}/SKILL.md).
 
 Motivo: o modelo passou de 3 niveis (Projeto -> S -> P) para 4 niveis
-(Projeto -> **F** -> S -> P), com as 5 fases
-F1 Planejamento · F2 Implementacao · F3 Testes Internos · F4 Homologacao · F5 Aprovacao.
+(Projeto -> **F** -> S -> P), com as fases
+F1 Planejamento · F2 Implementacao · F3 Testes Internos · F4 Homologacao · F5 Aprovacao · F6 Manutencao continuada (peso 0; nao substitui F5).
 
 Migracao de codes: \`./tools/glpi/bin/glpi-migrate-codes --dry-run\`
 EOF
@@ -758,7 +758,7 @@ mark_deprecations() {
       case "$f" in
         *.yaml|*.yml)
           { printf '# DEPRECATED (kit v%s): template de 7 fases do modelo v1.\n' "$SCRIPT_VERSION"
-            printf '# Substituto: lifecycle-5-phases (F1..F5). Mantido apenas para leitura/migracao.\n'
+            printf '# Substituto: lifecycle-5-phases (F1..F6; F6 peso 0). Mantido apenas para leitura/migracao.\n'
             printf '# Ver docs/06_glpi/MIGRACAO_V1_V2.md\n'
             cat "$f"; } > "$hdr" && mv -- "$hdr" "$f" ;;
         *.json)
@@ -839,7 +839,8 @@ migrate_v2() {
     printf '| F2 | Implementacao | Implementacao Front-end, Back-end |\n'
     printf '| F3 | Testes Internos | **nova — sem origem legada** |\n'
     printf '| F4 | Homologacao | Homologacao |\n'
-    printf '| F5 | Aprovacao | Evolucao / encerramento |\n\n'
+    printf '| F5 | Aprovacao | Evolucao / encerramento |\n'
+    printf '| F6 | Manutencao continuada | Uso continuo; nao substitui F5; peso 0 |\n\n'
     printf '## Codes v1 detectados nos planos\n\n```text\n'
     grep -rEoh '\*\*(S[0-9]+(\.P[0-9]+)?|PR|PH|R|H|I)[0-9]*\*\*' \
       "$plans_dir" 2>/dev/null | sort -u || printf '(nenhum)\n'

@@ -13,6 +13,7 @@ phases:                          # preenchido por glpi-phase-ensure --apply
   F3: { id: null }
   F4: { id: null }
   F5: { id: null }
+  F6: { id: null }
 
 legacy_phases: {}                # ex.: { "1": 27, "4.1": 24 } se adotar legado
 

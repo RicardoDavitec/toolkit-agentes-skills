@@ -34,6 +34,8 @@ As pastas `00_` a `11_` dizem **onde** cada documento mora. Esta pasta diz **com
 | G14 | Cursor, extensões, agentes e skills | Todas |
 | G15 | Atualizar o template e documentar | Todas |
 
+O ciclo do produto tem seis fases. Os guias G04 a G08 cobrem F1 a F5. A **F6 Manutenção continuada** não substitui a F5. O recurso único de manutenção (rastreio por código, corretiva, preventiva e preditiva) é planejado na F1, implementado na F2 e usado de forma contínua na F6. C e R ficam só no cabeçalho; o item usa `F#.S#.P#`.
+
 ## Subpastas
 
 - `01_guias/` – estes guias.

@@ -14,3 +14,9 @@ export {
   selectReadings,
   upsertDailySample,
 } from './disk.mjs';
+export {
+  NATUREZAS,
+  avaliarPreditiva,
+  avaliarPreventiva,
+  registrarCorretiva,
+} from './natureza.mjs';

@@ -2495,7 +2495,7 @@ def _finalize_candidate_actions(
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Retro-scan C/R/F/S/P. C e R so no cabecalho. Fases F1-F5, sessoes e tarefas."
+        description="Retro-scan C/R/F/S/P. C e R so no cabecalho. Fases F1-F6, sessoes e tarefas."
     )
     ap.add_argument("--workspace", required=True)
     ap.add_argument("--repo-root", required=True)
@@ -2597,7 +2597,7 @@ def main() -> int:
     hierarchy = {
         "C": "Chamado ITIL, so id no cabecalho",
         "R": "Projeto ligado por Itil_Project, so id no cabecalho",
-        "F": "Subprojeto de fase F1-F5",
+        "F": "Subprojeto de fase F1-F6",
         "S": "ProjectTask sessao",
         "P": "ProjectTask tarefa",
         "atom": "Evidencia no content (nao e nivel)" if pack_mode else None,

@@ -105,3 +105,54 @@ export function applyReadings(
   readings: VolumeReading[],
   options?: ProbeOptions,
 ): { history: StoredSample[]; reports: MountReport[] };
+
+export type Natureza = 'corretiva' | 'preventiva' | 'preditiva';
+
+export interface RegistroCorretiva {
+  ok: true;
+  natureza: 'corretiva';
+  codigo: string;
+  ocorridoEm: string;
+  mensagem: string;
+}
+
+export interface AvaliacaoPreventiva {
+  ok: true;
+  natureza: 'preventiva';
+  codigo: string;
+  venceu: boolean;
+  prazoVencido: boolean;
+  limiarAtingido: boolean;
+}
+
+export interface AvaliacaoPreditiva {
+  ok: true;
+  natureza: 'preditiva';
+  codigo: string | null;
+  forecast: ForecastResult;
+}
+
+export interface RecusaNatureza {
+  ok: false;
+  natureza: Natureza;
+  motivo: string;
+}
+
+export const NATUREZAS: readonly Natureza[];
+export function registrarCorretiva(input: {
+  codigo?: string;
+  ocorridoEm?: string | Date;
+  mensagem?: string;
+}): RegistroCorretiva | RecusaNatureza;
+export function avaliarPreventiva(input: {
+  codigo?: string;
+  prazo?: string | Date;
+  limiar?: number;
+  valor?: number;
+  now?: Date;
+}): AvaliacaoPreventiva | RecusaNatureza;
+export function avaliarPreditiva(
+  amostras: UsageSample[],
+  opcoes: ForecastOptions,
+  codigo?: string | null,
+): AvaliacaoPreditiva | RecusaNatureza;

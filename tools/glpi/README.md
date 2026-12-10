@@ -2,6 +2,8 @@
 
 CLI **genérico** para API REST GLPI + preset **`api-vscode-glpi`** (exemplo PMF Franca).
 
+Hierarquia: **C** chamado ITIL e **R** projeto só no cabeçalho (ids `tickets_id` e `Itil_Project`). Itens usam **F** `F1`–`F6`, **S** `F#.S#` e **P** `F#.S#.P#`. F6 é Manutenção continuada e não substitui F5. O recurso único de manutenção (rastreio, corretiva, preventiva, preditiva) é planejado na F1, implementado na F2 e usado na F6. Título de chamado de manutenção: `[código] descrição curta`.
+
 Integração passo a passo: `docs/06_glpi/MANUAL_INTEGRACAO_GLPI.md`  
 Assistentes: `scripts/install-glpi.sh` · `scripts/install_glpi.py`
 

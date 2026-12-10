@@ -1,4 +1,15 @@
-# Scripts de manutenção por código
+# Rastreio do recurso único de manutenção
+
+Estes scripts são a parte de **codificação para rastreio** do mesmo recurso
+que `templates/MaintenanceTag/` (código visível) e `packages/maintenance-kit/`
+(previsão de capacidade, uso preditivo). Corretiva, preventiva e preditiva
+não têm pasta própria: usam este registro, o código no título do chamado e a
+sonda do núcleo.
+
+No ciclo do produto: a F1 planeja quais elementos entram no registro; a F2
+codifica tag, registro e estes scripts; a F6 Manutenção continuada usa o
+rastreio de forma contínua (triagem F6.S1 lê o código no título). A F6 não
+substitui a F5.
 
 Python 3, só biblioteca padrão. Funcionam em Linux e em Windows.
 
@@ -27,9 +38,12 @@ python3 scripts/manutencao/inventar_candidatos.py .
 python3 scripts/manutencao/validar_registro.py registro-codigos.json --raiz .
 python3 scripts/manutencao/gerar_tabela.py registro-codigos.json --saida tabela-mapeamento.md
 python3 scripts/manutencao/conferir_colocacao.py .
+python3 scripts/manutencao/migrar_legado.py --origem mapa.json --destino .glpi/manutencao/registro-codigos.json --raiz .
 scripts/manutencao/manutencao.sh varrer .
 scripts/manutencao/manutencao.sh inventar .
 scripts/manutencao/manutencao.sh colocar .
+scripts/manutencao/manutencao.sh migrar --help
+scripts/manutencao/manutencao.sh prever --config .glpi/manutencao/capacidade.json
 python3 -m unittest discover -s scripts/manutencao/testes -v
 ```
 

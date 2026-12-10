@@ -1,5 +1,13 @@
 # MaintenanceTag
 
+Parte visual do recurso unico de manutencao, junto com `scripts/manutencao/`
+(rastreio) e `packages/maintenance-kit/` (preditiva). Mostra o codigo estavel
+do elemento. A corretiva, a preventiva e a preditiva citam esse mesmo codigo.
+
+No ciclo do produto: a F1 decide quais elementos exibem codigo; a F2 copia
+este modelo para as telas; a F6 Manutencao continuada usa o codigo no titulo
+do chamado. A F6 nao substitui a F5.
+
 Modelo para o projeto que consome o kit. Nenhuma tela deste repositorio inclui este trecho.
 
 ## Instalacao

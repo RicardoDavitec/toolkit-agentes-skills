@@ -31,6 +31,7 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
 |------|--------|--------|
 | F1.S1 | Plano replicável | [x] |
 | F2.S1 | Núcleo genérico e distribuição | [x] |
+| F2.S2 | Natureza, comando único e F6 | [x] |
 | F4.S1 | Adoção nos produtos | [ ] |
 
 ## Fases e tarefas
@@ -64,7 +65,7 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
   - inicio: 2026-12-10 11:00
   - fim: 2026-12-10 19:00
   - inicio_real: 2026-12-10 09:08
-  - fim_real: 2026-12-10 09:15
+  - fim_real: 2026-12-10 11:49
   - percent: 100
 
   - [x] **F2.S1** Código puro, sonda e cópia para qualquer projeto
@@ -100,6 +101,20 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
       - fim: 2026-12-10 19:00
       - inicio_real: 2026-12-10 09:08
       - fim_real: 2026-12-10 09:15
+      - percent: 100
+
+  - [x] **F2.S2** Natureza única, comando único e fase F6
+    - inicio: 2026-12-10 11:28
+    - fim: 2026-12-10 13:28
+    - inicio_real: 2026-12-10 11:28
+    - fim_real: 2026-12-10 11:49
+    - percent: 100
+
+    - [x] **F2.S2.P1** Corretiva, preventiva, preditiva, comando `migrar`/`prever` e F6 com peso 0
+      - inicio: 2026-12-10 11:28
+      - fim: 2026-12-10 13:28
+      - inicio_real: 2026-12-10 11:28
+      - fim_real: 2026-12-10 11:49
       - percent: 100
 
 ### F4 — Homologação

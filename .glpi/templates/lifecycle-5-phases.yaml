@@ -1,4 +1,6 @@
-# Template NEUTRO das 5 fases. Preset/produto podem renomear via overlay.
+# Template NEUTRO das fases. O id lifecycle-5-phases permanece por compatibilidade.
+# F6 pesa 0: manutencao continuada nao substitui F5 nem entra no percentual de entrega.
+# Preset/produto podem renomear via overlay.
 template_id: lifecycle-5-phases
 schema: 2
 layer: kit
@@ -53,4 +55,14 @@ phases:
       Fase F5 — Aprovacao.
       Termo de aceite, publicacao em producao, transferencia a sustentacao.
       Estado terminal: closed. Só fecha se F1..F4 estiverem done/closed.
-      
+  - code: F6
+    name: "Manutencao continuada"
+    alias: MAN
+    weight: 0
+    content: |
+      Fase F6 — Manutencao continuada.
+      Nao substitui F5. Uso continuo do recurso unico de manutencao
+      (rastreio por codigo, corretiva, preventiva e preditiva).
+      Peso 0: nao altera o percentual de entrega do projeto.
+      Sessoes: S1 Triagem, S2 Corretiva, S3 Adaptativa, S4 Perfectiva,
+      S5 Preventiva, S6 Codificacao, S7 Fechamento.

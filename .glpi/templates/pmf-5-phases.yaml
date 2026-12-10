@@ -13,6 +13,7 @@ overrides:
   F3: { name: "Testes Internos", note: "FASE NOVA — sem equivalente legado PMF", state: gep1 }
   F4: { name: "Homologação",     note: "legado 5. Homologação" }
   F5: { name: "Aprovação",       note: "legado 6. Evolução / encerramento", state: gep1 }
+  F6: { name: "Manutenção continuada", note: "uso continuo; nao substitui F5; peso 0", state: gep1 }
 deprecates:
   - corporate-phases        # 7 fases como subprojetos
   - botpan-phases           # idem, com IDs do Bot_Pan

@@ -6,8 +6,9 @@
 
 Template **unico** de inicializacao de repositorios de projeto, com agentes e
 skills para **Cursor**, integracao **GLPI** via API REST (qualquer instancia)
-e fluxo de documentacao **F/S/P** (Fase / Sessao-Sprint / Tarefa ancorada em
-commit). Substitui o `pmf-dev-kit` (API-VScode-GLPI) como fonte.
+e fluxo de documentacao **C/R/F/S/P** (Chamado ITIL / Projeto / Fase /
+Sessao / Tarefa ancorada em commit), com a fase **F6 Manutencao continuada**.
+Substitui o `pmf-dev-kit` (API-VScode-GLPI) como fonte.
 
 ## Requisitos funcionais
 
@@ -51,7 +52,24 @@ commit). Substitui o `pmf-dev-kit` (API-VScode-GLPI) como fonte.
 | Divergencia com `~/.cursor/skills` pessoal | Documentar precedencia: projeto vence pessoal |
 | Binarios GLPI citados e ausentes | F2.S2.P4: criar ou remover a citacao |
 
+## Recurso unico de manutencao
+
+Rastreio por codigo, corretiva, preventiva e preditiva formam um unico recurso
+(`scripts/manutencao/`, `templates/MaintenanceTag/`, `packages/maintenance-kit/`).
+
+| Fase | Papel do recurso |
+|------|------------------|
+| F1 Planejamento | Definir elementos, volumes, limiares e naturezas |
+| F2 Implementacao | Criar e codificar tag, registro, scripts e nucleo preditivo |
+| F6 Manutencao continuada | Usar o recurso de forma continua; F6 nao substitui F5 |
+
+Sessoes da F6, ja aplicadas nos produtos: F6.S1 Triagem, F6.S2 Corretiva,
+F6.S3 Adaptativa, F6.S4 Perfectiva, F6.S5 Preventiva, F6.S6 Codificacao,
+F6.S7 Fechamento.
+
 ## Identificacao de elemento
+
+A identificacao por codigo e a parte de rastreio desse recurso.
 
 Requisito em rascunho: [req_001_identificacao_de_elemento.md](req_001_identificacao_de_elemento.md).
 

@@ -968,7 +968,7 @@ cmd_retro_scan() {
       -h|--help)
         echo "Uso: glpi retro-scan [--workspace=.glpi/workspace.yaml] [--pack|--no-pack]"
         echo "  [--pack-target-min=120] [--pack-gap-min=45]"
-        echo "  Gera JSON/MD. C e R so no cabecalho. Fases F1-F5, sessoes e tarefas."
+        echo "  Gera JSON/MD. C e R so no cabecalho. Fases F1-F6, sessoes e tarefas."
         echo "  Para gravar no GLPI: glpi retro-apply --from=JSON [--apply]"
         return 0
         ;;

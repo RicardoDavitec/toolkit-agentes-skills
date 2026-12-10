@@ -31,11 +31,12 @@ class TesteVarrer(unittest.TestCase):
             raiz = Path(pasta)
             (raiz / "main.tsx").write_text(
                 "const X = comCodigo('ptarm1', Page);\n"
+                "const Y = comCodigo('sapi1', Api);\n"
                 "<div data-maint-id={'qnav1'}></div>\n",
                 encoding="utf-8",
             )
             codigos = [item[0] for item in varrer_codigos.varrer(raiz)]
-            self.assertEqual(sorted(codigos), ["ptarm1", "qnav1"])
+            self.assertEqual(sorted(codigos), ["ptarm1", "qnav1", "sapi1"])
 
     def test_pasta_inexistente(self) -> None:
         self.assertEqual(varrer_codigos.main(["/pasta/que/nao/existe"]), 2)

@@ -17,7 +17,7 @@ O registro é um JSON do projeto, fora do template. Caminho sugerido: `.glpi/man
 }
 ```
 
-`codigo` segue `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`. `caminho` é relativo à raiz do projeto e precisa existir, salvo quando `aposentado` é `true`. Código repetido, inclusive aposentado, é recusado.
+`codigo` segue `^[pqjmecs][a-z]{2,4}[0-9]{1,2}$`. A letra `s` é serviço. `caminho` é relativo à raiz do projeto e precisa existir, salvo quando `aposentado` é `true`. Código repetido, inclusive aposentado, é recusado.
 
 ## Comandos
 

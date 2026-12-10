@@ -31,6 +31,19 @@ class TesteValidar(unittest.TestCase):
                 validar_registro.main([str(registro), "--raiz", str(raiz)]), 0
             )
 
+    def test_aceita_servico_e_recusa_letra_fora(self) -> None:
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            (raiz / "api.ts").write_text("ok", encoding="utf-8")
+            registro = gravar(raiz, [{"codigo": "sapi1", "caminho": "api.ts"}])
+            self.assertEqual(
+                validar_registro.main([str(registro), "--raiz", str(raiz)]), 0
+            )
+            registro_ruim = gravar(raiz, [{"codigo": "xapi1", "caminho": "api.ts"}])
+            self.assertEqual(
+                validar_registro.main([str(registro_ruim), "--raiz", str(raiz)]), 1
+            )
+
     def test_bloqueia_formato_invalido(self) -> None:
         with tempfile.TemporaryDirectory() as pasta:
             raiz = Path(pasta)

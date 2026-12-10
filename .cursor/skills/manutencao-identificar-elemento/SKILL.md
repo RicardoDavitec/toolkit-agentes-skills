@@ -11,8 +11,8 @@ description: >-
 ## Fluxo
 
 0. Se o pedido for **projeto inteiro**, rode `manutencao.sh inventar .` antes de marcar um elemento isolado. `varrer` não descobre tela sem tag.
-1. Classifique o elemento: `p` painel, `q` quadro, `j` janela, `m` modal, `e` formulário, `c` componente. Skill, agente e script deste kit também usam `c`.
-2. Monte o código na forma `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
+1. Classifique o elemento: `p` painel, `q` quadro, `j` janela, `m` modal, `e` formulário, `c` componente, `s` serviço. Skill, agente e script deste kit também usam `c`.
+2. Monte o código na forma `^[pqjmecs][a-z]{2,4}[0-9]{1,2}$`.
 3. Confira no registro se o código já existe, inclusive entre aposentados. Se existir, escolha outro.
 4. Painel de rota: `comCodigo` no router. Janela de config: `data-maint-id` no `ConfigWindow`. Demais: `data-maint-id` literal (o varrer não lê `data-maint-id={variavel}`).
 5. A marcação segue `templates/MaintenanceTag`: classe `elemento`, `data-maint-id` e `span.maint-tag` com o mesmo código, sem espaço dentro do span.

@@ -25,4 +25,4 @@ O prefixo deste agente é `manutencao-`. Ele sugere o registro e só grava depoi
 ## Proibições
 
 - Escrever no GLPI.
-- Inventar código que não esteja no padrão `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
+- Inventar código que não esteja no padrão `^[pqjmecs][a-z]{2,4}[0-9]{1,2}$`.

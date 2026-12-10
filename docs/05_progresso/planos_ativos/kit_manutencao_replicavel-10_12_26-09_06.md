@@ -65,14 +65,14 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
   - fim: 2026-12-10 19:00
   - inicio_real: 2026-12-10 09:08
   - fim_real:
-  - percent: 50
+  - percent: 75
 
   - [~] **F2.S1** Código puro, sonda e cópia para qualquer projeto
     - inicio: 2026-12-10 11:00
     - fim: 2026-12-10 19:00
     - inicio_real: 2026-12-10 09:08
     - fim_real:
-    - percent: 50
+    - percent: 75
 
     - [x] **F2.S1.P1** Núcleo puro: código do elemento, impressão digital e previsão
       - inicio: 2026-12-10 11:00
@@ -88,12 +88,12 @@ Prisma (`mnt_*`), outbox, permissões, agenda preventiva e instrumentação do p
       - fim_real: 2026-12-10 09:14
       - percent: 100
 
-    - [ ] **F2.S1.P3** Letra `s` no validador que o kit já replica
+    - [x] **F2.S1.P3** Letra `s` no validador que o kit já replica
       - inicio: 2026-12-10 15:00
       - fim: 2026-12-10 17:00
-      - inicio_real:
-      - fim_real:
-      - percent: 0
+      - inicio_real: 2026-12-10 09:08
+      - fim_real: 2026-12-10 09:14
+      - percent: 100
 
     - [ ] **F2.S1.P4** Copiar o pacote para `vendor/maintenance-kit` em qualquer clone
       - inicio: 2026-12-10 17:00

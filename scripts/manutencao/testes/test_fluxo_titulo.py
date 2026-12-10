@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import varrer_codigos  # noqa: E402
 
 TITULO_FICTICIO = "[ppain1] ajuste do painel inicial"
-CODIGO_NO_TITULO = re.compile(r"^\[([pqjmec][a-z]{2,4}[0-9]{1,2})\] .+$")
+CODIGO_NO_TITULO = re.compile(r"^\[([pqjmecs][a-z]{2,4}[0-9]{1,2})\] .+$")
 
 
 def codigo_do_titulo(titulo: str) -> str | None:
@@ -44,6 +44,10 @@ def preparar_chamado(titulo: str) -> dict[str, str]:
 class TesteTitulo(unittest.TestCase):
     def test_chamado_ficticio_traz_o_codigo(self) -> None:
         self.assertEqual(codigo_do_titulo(TITULO_FICTICIO), "ppain1")
+
+    def test_titulo_de_servico_entra_e_letra_estranha_nao(self) -> None:
+        self.assertEqual(codigo_do_titulo("[sapi1] servico de api"), "sapi1")
+        self.assertIsNone(codigo_do_titulo("[xapi1] fora da forma"))
 
     def test_dry_run_nao_grava_chamado(self) -> None:
         preparado = preparar_chamado(TITULO_FICTICIO)

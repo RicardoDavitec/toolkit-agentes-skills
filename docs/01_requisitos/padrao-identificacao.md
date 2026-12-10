@@ -4,8 +4,8 @@ tipo: guia
 titulo: Padrão de identificação de elemento
 codigo: F1.S2.P1
 status: aprovado
-versao: 1.1.0
-data: 2026-12-02
+versao: 1.2.0
+data: 2026-12-10
 autor: Ricardo
 classificacao: publico
 ---
@@ -13,9 +13,9 @@ classificacao: publico
 # Padrão de identificação de elemento
 
 ## Forma
-O código casa com `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
+O código casa com `^[pqjmecs][a-z]{2,4}[0-9]{1,2}$`.
 
-1. Uma letra de tipo, minúscula, dentre `p`, `q`, `j`, `m`, `e` e `c`.
+1. Uma letra de tipo, minúscula, dentre `p`, `q`, `j`, `m`, `e`, `c` e `s`.
 2. De duas a quatro letras minúsculas.
 3. Um ou dois dígitos.
 
@@ -28,6 +28,7 @@ O código casa com `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
 | `m` | modal |
 | `e` | formulário |
 | `c` | componente |
+| `s` | serviço |
 
 ## Exemplos
 | Código | Leitura |
@@ -38,8 +39,9 @@ O código casa com `^[pqjmec][a-z]{2,4}[0-9]{1,2}$`.
 | `mavis1` | modal |
 | `eform1` | formulário |
 | `ccomp1` | componente |
+| `sapi1` | serviço |
 
-Não casam com a forma: `pain1` (sem letra de tipo), `eformul1` (cinco letras no meio), `PPain1` (maiúsculas).
+Não casam com a forma: `pain1` (sem letra de tipo), `eformul1` (cinco letras no meio), `PPain1` (maiúsculas), `xapi1` (letra de tipo fora da lista).
 
 ## Exibição
 O checkbox "Exibir código de identificação para manutenção nos elementos do sistema." controla a exibição. A classe `exibir-codigos-manutencao` no `body` tem o mesmo efeito. O CSS põe um espaço antes do código. Esse espaço não entra no HTML.

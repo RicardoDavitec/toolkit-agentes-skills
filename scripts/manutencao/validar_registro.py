@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-CODIGO_RE = re.compile(r"^[pqjmec][a-z]{2,4}[0-9]{1,2}$")
+CODIGO_RE = re.compile(r"^[pqjmecs][a-z]{2,4}[0-9]{1,2}$")
 
 
 def erros_regex(itens: list[dict]) -> list[str]:

@@ -13,7 +13,7 @@ ATTR = re.compile(
     re.IGNORECASE,
 )
 COM_CODIGO = re.compile(
-    r"""comCodigo\(\s*(['"])([pqjmec][a-z]{2,4}[0-9]{1,2})\1""",
+    r"""comCodigo\(\s*(['"])([pqjmecs][a-z]{2,4}[0-9]{1,2})\1""",
     re.IGNORECASE,
 )
 IGNORAR_DIR = {".git", "node_modules", ".venv", "venv", "__pycache__"}

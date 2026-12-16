@@ -17,7 +17,7 @@ Lista do que o **toolkit-agentes-skills** oferece. Cada item abaixo está no rep
 
 ## Objetivo
 
-Reunir, num único lugar, os recursos do template: agentes, skills, integração GLPI, documentação no modelo C/R/F/S/P e o recurso único de manutenção (rastreio, corretiva, preventiva e preditiva).
+Reunir, num único lugar, os recursos do template: agentes, skills, integração GLPI, documentação no modelo C/R/F/S/P e o recurso único de manutenção (rastreio, corretiva, adaptativa, perfectiva, preventiva e preditiva).
 
 ## Escopo
 
@@ -117,6 +117,7 @@ Orquestram o trabalho. As skills são os procedimentos que eles seguem. São 14.
 | `importe` | Traz o remoto para o local (pull) |
 | `atualizar` | Decide entre commit+push, pull ou merge conforme o estado local e remoto |
 | `sincronize` | Deixa local, `origin` e os espelhos `github` e `gitness` no mesmo commit |
+| `gitness-secrets` | Envia variáveis locais para os secrets de um space no Gitness (Bot_Pan ou SIGS). O script não imprime o valor |
 
 **Sessão e planos**
 

@@ -17,6 +17,8 @@ e planejado na F1, codificado na F2 e usado de forma continua na F6.
 
 - [kit_manutencao_replicavel-10_12_26-09_06.md](./kit_manutencao_replicavel-10_12_26-09_06.md) — núcleo genérico copiado para qualquer projeto em `vendor/maintenance-kit`. A proposta de 09/12 foi para `legados/` sem ter sido executada.
 
+**Nesta sessao (16/12/2026):** skill `gitness-secrets` e o script `scripts/gitness-secrets` enviam variáveis locais aos spaces do Gitness. Fora do checklist F/S/P.
+
 **Nesta sessao (01/12/2026):** `inventar` + `varrer` com `comCodigo`/JSX; `scripts/manutencao/` e `templates/MaintenanceTag/` passam a ser kit-owned no upgrade/bootstrap.
 
 **Chamado ITIL deste template (producao):** 16531 —

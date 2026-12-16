@@ -1,0 +1,8 @@
+{
+  "space": "SIGS",
+  "items": [
+    { "file": "{home}/.secrets/gcp-vitaguard-maps.env", "mode": "env" },
+    { "file": "{repo}/.env.prod", "mode": "base64", "uid": "TESTE_SAMU_OPERACIONAL_ENV_FILE" },
+    { "file": "{repo}/.env.prod", "mode": "base64", "uid": "SIGS_SAMU_ENV_FILE" }
+  ]
+}

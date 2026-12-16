@@ -1,0 +1,13 @@
+{
+  "space": "Bot_Pan",
+  "items": [
+    { "file": "{repo}/.env", "mode": "env" },
+    { "file": "{home}/.secrets/gcp-vitaguard-maps.env", "mode": "env" },
+    { "file": "{home}/.secrets/glpi.env", "mode": "env" },
+    { "file": "{home}/.secrets/keystore-vitaguard.properties", "mode": "env" },
+    { "file": "{repo}/.env", "mode": "base64", "uid": "BOT_PAN_ENV_FILE" },
+    { "file": "{home}/.secrets/Chave_vitaguard.keystore", "mode": "base64", "uid": "KEYSTORE_VITAGUARD_BASE64" },
+    { "file": "{home}/.secrets/google-play-upload-key.bin", "mode": "base64", "uid": "GOOGLE_PLAY_UPLOAD_KEY_BASE64" },
+    { "file": "{home}/.secrets/leitura-recibos-512512-7a57bfd36220.json", "mode": "text", "uid": "LEITURA_RECIBOS_SERVICE_ACCOUNT" }
+  ]
+}

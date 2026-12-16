@@ -92,6 +92,8 @@ readonly -a KIT_OWNED=(
   "scripts/atualizar_kit.py"
   "scripts/lib/"
   "scripts/manutencao/"
+  "scripts/fila-emails"
+  "scripts/fila_emails.py"
   "templates/MaintenanceTag/"
   ".glpi/agenda.yaml.example"
   ".glpi/templates/quadro-semanal.xlsx"

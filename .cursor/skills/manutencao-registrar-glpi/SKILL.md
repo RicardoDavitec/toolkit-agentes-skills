@@ -9,7 +9,7 @@ description: >-
 
 ## Fluxo
 
-1. O título é `[código] descrição curta`. O assunto do e-mail é esse título.
+1. O título é `[código] descrição curta`. O assunto do e-mail é esse título. O envio entra na fila SQL pela skill `fila-emails`: destino = manutentor de ordem 1, cópia = ordens 2 e 3. O chamado no GLPI usa o mesmo ordem (`maintenanceGlpiUserId`).
 2. A categoria leva o nome do tipo (`Painel`, `Quadro`, `Janela`, `Modal`, `Formulário`, `Componente`). O id fica no catálogo da instância.
 3. Rode a cadeia do `glpi-orquestrador` em dry-run e mostre o diff.
 4. Só aplique depois da confirmação explícita. Sem essa frase, não há escrita no GLPI.

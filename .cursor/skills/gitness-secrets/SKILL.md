@@ -39,6 +39,8 @@ no clone do toolkit (`~/projetos/toolkit-agentes-skills`).
 | `bot-pan` | `Bot_Pan` | `.env` do repo, mapas, GLPI, keystore, chave da Play e conta de recibos em `~/.secrets` |
 | `samu` | `SIGS` | mapas e `.env.prod` em base64 (`TESTE_SAMU_OPERACIONAL_ENV_FILE` e `SIGS_SAMU_ENV_FILE`) |
 
+A fila de e-mail (`FILA_EMAILS_SERVER`, `FILA_EMAILS_DATABASE`, `FILA_EMAILS_TABLE`, `FILA_EMAILS_USER`, `FILA_EMAILS_PASSWORD`, `FILA_EMAILS_SISTEMA`, `FILA_EMAILS_RESPONSAVEL_NOME`, `FILA_EMAILS_RESPONSAVEL_EMAIL`) fica no `.env` ou `.env.prod`. Esse arquivo ja sobe inteiro nos secrets `BOT_PAN_ENV_FILE`, `TESTE_SAMU_OPERACIONAL_ENV_FILE` e `SIGS_SAMU_ENV_FILE`. O processo le essas variaveis. Padrao municipal: servidor `vm007`, base `Geral`, tabela `Fila_Emails`.
+
 Fora do manifesto, de proposito: `SSH_KEY` (nao ha chave privada nesta estacao), token do GHCR, `.env` de homologacao e a chave TLS curinga em `~/.secrets/PMF`. O script nao apaga secret que nao esteja no manifesto.
 
 ## Regras

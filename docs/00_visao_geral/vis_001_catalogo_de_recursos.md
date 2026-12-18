@@ -118,6 +118,7 @@ Orquestram o trabalho. As skills são os procedimentos que eles seguem. São 14.
 | `atualizar` | Decide entre commit+push, pull ou merge conforme o estado local e remoto |
 | `sincronize` | Deixa local, `origin` e os espelhos `github` e `gitness` no mesmo commit |
 | `gitness-secrets` | Envia variáveis locais para os secrets de um space no Gitness (Bot_Pan ou SIGS). O script não imprime o valor |
+| `fila-emails` | Enfileira e-mail com INSERT em `Geral.dbo.Fila_Emails` no SQL Server `vm007.franca.intranet`. A senha fica no ambiente |
 
 **Sessão e planos**
 

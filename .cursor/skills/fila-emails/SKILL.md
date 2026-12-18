@@ -15,7 +15,7 @@ Lidas do ambiente do processo. No deploy elas chegam do secret do Gitness que ja
 
 | Variavel | Exemplo |
 |----------|---------|
-| `FILA_EMAILS_SERVER` | `vm007` |
+| `FILA_EMAILS_SERVER` | `vm007.franca.intranet` |
 | `FILA_EMAILS_DATABASE` | `Geral` |
 | `FILA_EMAILS_TABLE` | `Fila_Emails` |
 | `FILA_EMAILS_USER` | usuario SQL |
@@ -24,6 +24,8 @@ Lidas do ambiente do processo. No deploy elas chegam do secret do Gitness que ja
 | `FILA_EMAILS_SISTEMA` | nome do sistema emissor |
 | `FILA_EMAILS_RESPONSAVEL_NOME` | quem recebe o aviso de engano |
 | `FILA_EMAILS_RESPONSAVEL_EMAIL` | e-mail desse responsável |
+
+`FILA_EMAILS_SERVER` recebe o nome `vm007.franca.intranet`. Nao colocar o IP nessa variavel. O nome `vn007` nao resolve. A instancia responde `@@SERVERNAME=VM007`.
 
 ## Comando
 
